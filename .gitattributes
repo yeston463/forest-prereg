@@ -1,0 +1,2 @@
+# evidence repo: preserve exact bytes, never normalise line endings
+* -text
