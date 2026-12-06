@@ -41,12 +41,16 @@ Representation ablation for sub-canopy forest loss detection: pooling vs. repres
 
 | 项 | 值 |
 |---|---|
-| 协议 | `ABLATION_TRANSFER_20261206` / schema v1.4 |
-| 冻结文件 sha256 | `eea2fbf4f73d33d2c00797af403903192948015e49fd767071ba34caecfd8f39` |
-| manifest sha256 | `7263777ca47492e50f4e0c4d8f4d3f3aef83594c021e6cb57f3e498ad6869b85` |
-| 冻结时刻（UTC） | 2026-12-06T13:56:30Z |
-| 链式头 | seq 9（prev_sha256 指向前一条记录） |
-| 构建状态 | 未构建：0 像元、0 合成、0 标签读取、0 拟合、0 次 S 拟合 |
+| 协议 | `ABLATION_TRANSFER_20261206` / schema v1.5 |
+| 冻结文件 sha256 | `d8b75018f74d5107193bfe357311f3054dce5967a50bf8faf81e28fd3c16066a` |
+| 冻结时刻（UTC，manifest seq 11） | 2026-12-06T14:04:51Z |
+| manifest 记录数 / 链式头 | 16 条 / seq 16（每条的 `prev_sha256` 指向前一条原始行） |
+| 链头行 sha256 | `18ee81b03adbc89c5d34cec9b089b892346b433f21f6795244185e73ae5cabff` |
+| manifest 全文件 sha256（截至 seq 16） | `da4c594b7348ed6a27c5bb728de6f4eeca54c0871bbc8a78dc4a9eea6c1ec885` |
+| 外部锚点 | 私有仓库 `https://github.com/yeston463/forest-prereg`（private=true）；服务器端推送时间 2026-12-06T14:08:29Z（seq 13）、14:08:53Z（seq 14）、14:15:31Z（seq 15）、14:15:45Z（seq 16），均取自 `repos/yeston463/forest-prereg/activity`，不使用客户端提交时间 |
+| 构建状态 | 未构建：0 像元、0 合成、0 标签读取、0 拟合、0 次 S 拟合。建图前预检已完成（`attest/PREFLIGHT_27_20261206T141345Z.json`，seq 15）：Sentinel-2 STAC 路线 2019–2024 六年齐备，Earth Engine 因 Cloud 项目未注册而不可用，Dynamic World / AEF / LandTrendr 三臂尚未读取 |
+
+> 说明：manifest 为只追加结构，其**全文件**哈希会随后续记录变化，故同时给出「记录数 + 链头行哈希」作为可复核的定位；冻结文件的 sha256 不变。
 
 ## 后续变更政策
 
@@ -58,11 +62,14 @@ Representation ablation for sub-canopy forest loss detection: pooling vs. repres
 
 1. osf.io → 新建项目 → Registrations → New registration → Preregistration。
 2. 粘贴上文；上传 `ABLATION_CRITERIA_LOCKED.json` 与 `FREEZE_MANIFEST.jsonl` 作为附件。
-3. 提交后记录 DOI，然后：
+3. 提交后记录 DOI，然后（**用 `--event`，不要用 `--artifact`**；后者要求先有 PENDING 记录，会被拒绝）：
 
 ```bash
 cd data/reports_v2/ablation_freeze_20261206
-python append_freeze_manifest.py --artifact ABLATION_CRITERIA_LOCKED --path ABLATION_CRITERIA_LOCKED.json --note "OSF DOI: 10.17605/OSF.IO/XXXXX"
+python append_freeze_manifest.py --event \
+  --artifact EXTERNAL_ANCHOR --status OSF_REGISTERED \
+  --path "osf:10.17605/OSF.IO/XXXXX" --sha256 <DOI 页面显示的注册版本哈希> \
+  --note "OSF 预注册完成，DOI=10.17605/OSF.IO/XXXXX；注册时刻 <页面时间>。至此 scoring_hold 的 git 与 OSF 两个条件均满足。"
 ```
 
-（该调用会在链上追加一条带 `prev_sha256` 的记录；如脚本因无 PENDING 记录而拒绝，改用 `--verify` 后手工追加同样字段的记录，保持 `prev_sha256` 指向上一行。）
+4. 追加后重新 `--verify`，并把 `FREEZE_MANIFEST.jsonl` 与 `OSF_PREREGISTRATION.md` 同步到 `data/prereg_stage/forest-prereg/` 后推送，让该条记录也进入外部锚点。
