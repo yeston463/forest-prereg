@@ -1,0 +1,128 @@
+{
+ "utc": "2026-12-06T14:13:45Z",
+ "region": "gx_reserved_27",
+ "config": "data\\reports_v2\\ablation_freeze_20261206\\configs\\region_gx_reserved_27.yaml",
+ "quarters": {
+  "n": 24,
+  "first": "2019Q1",
+  "last": "2024Q4"
+ },
+ "max_scenes_per_quarter": 4,
+ "tls": {
+  "bundle": "data\\scratch\\ablation_freeze_20261206\\ca_merged.pem",
+  "certs": 191
+ },
+ "freeze": {
+  "lock_schema": "ABLATION_CRITERIA_LOCKED/v1.5",
+  "lock_sha256": "d8b75018f74d5107193bfe357311f3054dce5967a50bf8faf81e28fd3c16066a",
+  "scoring_hold": "任何 scoring 之前（含在已有区域上跑实验 A、任何探针/可视化/调参），必须先完成 git 私有远端推送与 OSF 注册（DOI 落盘）。"
+ },
+ "guard": {
+  "guard_dir": "data\\reports_v2\\ablation_freeze_20261206\\build\\_guard",
+  "state": "data\\reports_v2\\ablation_freeze_20261206\\build\\_guard_attempts.jsonl",
+  "probe_blocked": true
+ },
+ "writes": [],
+ "products": [
+  {
+   "product": "sentinel2_stac_cogs",
+   "endpoint": "https://earth-search.aws.element84.com/v1",
+   "collection": "sentinel-2-l2a",
+   "bbox": [
+    109.6834,
+    25.6231,
+    109.8828,
+    25.8039
+   ],
+   "years": {
+    "2019": {
+     "http": 200,
+     "items_q3": 8,
+     "tile": "49RCJ",
+     "scl_asset": true
+    },
+    "2020": {
+     "http": 200,
+     "items_q3": 8,
+     "tile": "49RCJ",
+     "scl_asset": true
+    },
+    "2021": {
+     "http": 200,
+     "items_q3": 8,
+     "tile": "49RCJ",
+     "scl_asset": true
+    },
+    "2022": {
+     "http": 200,
+     "items_q3": 8,
+     "tile": "49RCJ",
+     "scl_asset": true
+    },
+    "2023": {
+     "http": 200,
+     "items_q3": 2,
+     "tile": "49RCJ",
+     "scl_asset": true
+    },
+    "2024": {
+     "http": 200,
+     "items_q3": 7,
+     "tile": "49RCJ",
+     "scl_asset": true
+    }
+   },
+   "reachable": true,
+   "years_with_items": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024"
+   ],
+   "all_years_covered": true,
+   "cog_range_read": {
+    "http": 206,
+    "bytes": 1024,
+    "href": "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/49/R/CJ/2019/9/S2A_49RCJ_20190928_1_L2A/B04.tif"
+   },
+   "ok": true
+  },
+  {
+   "product": "earthengine",
+   "project": null,
+   "reachable": false,
+   "error": "EEException: Not signed up for Earth Engine or project is not registered. Visit https://developers.google.com/earth-engine/guides/access",
+   "status": "BLOCKED_PROJECT_NOT_REGISTERED",
+   "remediation": "该账号有可用凭据（refresh_token 有效），但没有为 Earth Engine 注册 Cloud 项目。需在 code.earthengine.google.com/register 注册后 export EE_PROJECT=<project_id> 再跑 preflight。"
+  },
+  {
+   "product": "gee_assets",
+   "checked": false,
+   "skipped": "Earth Engine unavailable: EEException"
+  },
+  {
+   "product": "landtrendr",
+   "reachable": null,
+   "family": "LANDSAT",
+   "status": "DOCUMENTATION_DEBT",
+   "note": "LandTrendr 属 Landsat 系（Landsat 5/7/8 Collection 2 L2），不是 Sentinel-2。建图当日必须写全：传感器与集合、算法版本（LT-GEE 或 PyLandTrendr）、参数（maxSegments/spikeThreshold/vertexCountOvershoot/preventOneYearRecovery/recoveryThreshold/pctDrop2d/pctDrop3d/minObservationsNeeded）、以及扰动年到 640 m 格-年的映射规则。",
+   "blocked_by": "Earth Engine 项目未注册（若走 LT-GEE）"
+  }
+ ],
+ "disk": {
+  "free_gb": 61.6,
+  "required_gb_estimate": 3.5,
+  "ok": true
+ },
+ "readiness": {
+  "composites": "READY",
+  "all_seven_arms": "BLOCKED",
+  "blocking": [
+   "earthengine",
+   "landtrendr"
+  ]
+ },
+ "verdict": "PREFLIGHT_COMPOSITES_ONLY"
+}

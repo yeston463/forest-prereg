@@ -116,15 +116,47 @@ def append(artifact: str, path: str, note: str | None = None) -> int:
     return 0
 
 
+def append_event(artifact: str, status: str, path: str, sha256: str, note: str) -> int:
+    """Append a non-artifact record (PREFLIGHT / PUSHED / ANCHORED ...) preserving the chain.
+
+    Artifacts go through append() because they must have a PENDING record first.  Events are
+    not artifacts: a preflight attestation or an external anchor has no pending state, so it
+    is recorded with an explicit caller-supplied digest instead of a file that must exist.
+    """
+    recs = load()
+    lines = raw_lines()
+    rec = {
+        "seq": max(r["seq"] for r in recs) + 1,
+        "utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "artifact": artifact,
+        "path": path,
+        "sha256": sha256,
+        "status": status,
+        "note": note,
+        "prev_sha256": sha256_line(lines[-1]),
+    }
+    with MANIFEST.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    print(json.dumps(rec, ensure_ascii=False))
+    return 0
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--artifact")
     ap.add_argument("--path")
     ap.add_argument("--note")
     ap.add_argument("--verify", action="store_true")
+    ap.add_argument("--event", action="store_true", help="append a non-artifact record")
+    ap.add_argument("--status")
+    ap.add_argument("--sha256")
     a = ap.parse_args()
     if a.verify:
         sys.exit(verify())
+    if a.event:
+        if not (a.artifact and a.status and a.path and a.sha256):
+            ap.error("--event needs --artifact --status --path --sha256")
+        sys.exit(append_event(a.artifact, a.status, a.path, a.sha256, a.note or ""))
     if not (a.artifact and a.path):
-        ap.error("need --artifact and --path, or --verify")
+        ap.error("need --artifact and --path, or --verify, or --event")
     sys.exit(append(a.artifact, a.path, a.note))
