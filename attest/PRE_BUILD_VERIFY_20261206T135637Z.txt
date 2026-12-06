@@ -1,0 +1,16 @@
+# PRE-BUILD FREEZE ATTESTATION
+utc: 2026-12-06T13:56:38Z
+local: 2026-12-06T21:56:38+0800
+operator: 赵航 (local session)
+cwd: /c/Users/赵航/Desktop/forest/data/reports_v2/ablation_freeze_20261206
+command: .venv/Scripts/python.exe data/reports_v2/ablation_freeze_20261206/append_freeze_manifest.py --verify
+scope: v1.4 为最后一轮规则修订；此后不再改规则，直接进入构建
+--- output ---
+seal OK  seq=9  eea2fbf4f73d33d2c00797af403903192948015e49fd767071ba34caecfd8f39
+chain OK  1 chained records, head=9
+superseded seals: [1, 4, 6, 7]
+retired: [8]
+pending  ['support_mask', 'sample_list', 'operator_S_weights']
+--- end ---
+frozen_sha256: eea2fbf4f73d33d2c00797af403903192948015e49fd767071ba34caecfd8f39
+manifest_sha256: 7263777ca47492e50f4e0c4d8f4d3f3aef83594c021e6cb57f3e498ad6869b85

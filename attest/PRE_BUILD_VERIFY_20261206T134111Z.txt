@@ -1,0 +1,11 @@
+# PRE-BUILD FREEZE ATTESTATION
+utc: 2026-12-06T13:41:11Z
+local: 2026-12-06T21:41:11+0800
+operator: 赵航 (local session)
+cwd: /c/Users/赵航/Desktop/forest/data/reports_v2/ablation_freeze_20261206
+command: .venv/Scripts/python.exe data/reports_v2/ablation_freeze_20261206/append_freeze_manifest.py --verify
+--- output ---
+seal OK  seq=6  31799f11dea942e6bdd3fe58bab3990b77ea67c20c77db355de3adaceb373107
+superseded seals: 2
+pending  ['support_mask', 'sample_list', 'operator_S_weights']
+--- end ---

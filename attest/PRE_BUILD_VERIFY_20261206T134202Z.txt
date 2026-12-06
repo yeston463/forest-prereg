@@ -1,0 +1,13 @@
+# PRE-BUILD FREEZE ATTESTATION
+utc: 2026-12-06T13:42:02Z
+local: 2026-12-06T21:42:02+0800
+operator: 赵航 (local session)
+cwd: /c/Users/赵航/Desktop/forest/data/reports_v2/ablation_freeze_20261206
+command: .venv/Scripts/python.exe data/reports_v2/ablation_freeze_20261206/append_freeze_manifest.py --verify
+note: seq6 因 locked_utc 晚于实际落盘（13:47 vs 13:41）已 RETIRED；本条 attest 对应 seq7
+--- output ---
+seal OK  seq=7  7469c1ea15478849d3192627afc8b9acd1caff026aa2828672a62dbbef34ec13
+superseded seals: 3
+pending  ['support_mask', 'sample_list', 'operator_S_weights']
+--- end ---
+frozen_sha256: 7469c1ea15478849d3192627afc8b9acd1caff026aa2828672a62dbbef34ec13
