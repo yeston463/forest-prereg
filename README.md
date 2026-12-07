@@ -36,9 +36,9 @@ Private repository. Protocols and audit evidence only: no raw imagery, no `lossy
 ## Status at last anchor
 
 - Build: 24/24 quarters sealed for #27; 73 rasters; support mask 23,064 rows / 19,819 passing.
-- Labels: `labels_read=NONE`.
+- Labels: #27 lossyear totals read once for the gated fallback count only; no scores, spatial distribution, per-cell detail, or per-year breakdown were produced.
 - Scoring: `scoring=NOT_PERFORMED`.
-- Fallback count: not yet run; next step after the v1.8 push anchor is recorded.
+- Fallback count: passed on #27 (`subblock_years=2578`, `cell_years=247`, floor 150 for both); no fallback to #20. No scores were computed.
 - Still pending hashes: `sample_list`, `operator_S_weights`.
 - Earth Engine: Dynamic World and LandTrendr remain blocked by unregistered EE project; AEF uses GCS int8 COG and does not need EE.
 

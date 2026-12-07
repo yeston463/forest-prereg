@@ -1,0 +1,22 @@
+{
+ "who": "WorkBuddy agent on behalf of Zhao Hang",
+ "utc": "2026-12-07T04:08:25Z",
+ "what_read": [
+  "Hansen GFC lossyear (counting only)",
+  "support_mask.parquet",
+  "gx_reserved_27_treecover.tif",
+  "valid.tif for 2019Q3-2024Q4 Q3/Q4"
+ ],
+ "lossyear_paths_sha256": "83f5ddf2e952c317a8d2001feb8018613ac18b93fe19bfc8cbd13114a0b5ac34",
+ "lossyear_source": "https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/Hansen_GFC-2025-v1.13_lossyear_30N_100E.tif",
+ "support_mask_sha256": "dee0cbb12a5156b14cfb351b472e2d51a3ba423f9988a69acf93b9ba3c51802b",
+ "governing_protocol": "c55f4537c93dc8b1ffe8bbb20e0162a1874789308cc926c03fc070b4ec86b8fd",
+ "governing_protocol_seq": 43,
+ "zenodo_anchor_seq": 44,
+ "zenodo_doi": "zenodo:10.5281/zenodo.24914584",
+ "subblock_years": 2578,
+ "cell_years": 247,
+ "pass": true,
+ "action": "PROCEED_27_SCORING",
+ "note": "No scores, spatial distribution, per-cell detail, or per-year breakdown were computed or written. Fallback decision uses the main gate only."
+}
