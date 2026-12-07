@@ -162,7 +162,8 @@ def prepare_tls() -> dict:
     except Exception as e:
         info["error"] = f"{type(e).__name__}: {e}"
         return info
-    for var in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE"):
+    for var in ("SSL_CERT_FILE", "REQUESTS_CA_BUNDLE", "CURL_CA_BUNDLE",
+                "GDAL_CURL_CA_BUNDLE", "PIP_CERT"):
         os.environ[var] = str(CA_BUNDLE)
     return info
 
@@ -299,6 +300,78 @@ def probe_gee_assets() -> dict:
     return out
 
 
+def probe_aef_gcs() -> dict:
+    """AEF through the route the arm actually uses: the GCS int8 COGs, not Earth Engine.
+
+    utils/aef_client.py:46 reads https://storage.googleapis.com/alphaearth_foundations/
+    with rasterio/vsicurl and dequantises int8 itself, so this arm does NOT need an Earth
+    Engine project.  The probe therefore checks the three things it does need: the local
+    tile index, a tile for every year over this grid, and one decodable window.
+    """
+    rec: dict = {"product": "aef_gcs", "route": "gcs_cog_vsicurl",
+                 "earth_engine_required": False, "reachable": None}
+    try:
+        import requests
+        sys.path.insert(0, str(ROOT))
+        from utils.aef_client import AEF_YEARS, load_tile_index, tiles_for_grid
+        from utils.geo import build_grid
+
+        cfg = load_cfg()
+        aoi = cfg["pilot_aoi"]
+        grid = build_grid(float(aoi["center_lon"]), float(aoi["center_lat"]),
+                          float(aoi["size_m"]), crs_epsg=aoi.get("crs_epsg") or None,
+                          resolution_m=float(cfg["bands"]["analysis_resolution_m"]))
+        index_file = ROOT / "data" / "raw" / "aef" / "aef_index.parquet"
+        if not index_file.exists():
+            rec.update({"reachable": False, "error": "tile index missing: %s" % index_file})
+            return rec
+        tiles = load_tile_index(index_file, years=AEF_YEARS)
+        rec["index"] = {"path": str(index_file.relative_to(ROOT)),
+                        "sha256": sha256_of(index_file),
+                        "rows_2019_2024": int(len(tiles))}
+        per_year = {}
+        first_url = None
+        for y in AEF_YEARS:
+            try:
+                t = tiles_for_grid(tiles, grid, region=REGION, year=y)[0]
+                h = requests.head(t.url, timeout=40, allow_redirects=True)
+                per_year[str(y)] = {"http": h.status_code,
+                                    "bytes": h.headers.get("Content-Length"),
+                                    "etag": (h.headers.get("ETag") or "").strip('"'),
+                                    "tile_id": t.tile_id}
+                if first_url is None and h.status_code == 200:
+                    first_url = t.url
+            except Exception as e:
+                per_year[str(y)] = {"error": "%s: %s" % (type(e).__name__, str(e)[:100])}
+        rec["years"] = per_year
+        rec["years_ok"] = [y for y, v in per_year.items() if v.get("http") == 200]
+
+        if first_url:
+            import numpy as np
+            import rasterio
+            from utils.raster_io import vsicurl_env
+            try:
+                with vsicurl_env(timeout_s=120, verify_tls=False):
+                    with rasterio.open(first_url) as src:
+                        win = src.read(1, window=((4000, 4064), (4000, 4064)),
+                                       masked=False, fill_value=-128)
+                        rec["window_read"] = {"ok": True, "width": int(src.width),
+                                              "height": int(src.height),
+                                              "bands": int(src.count), "dtype": src.dtypes[0],
+                                              "bytes": int(win.size)}
+            except Exception as e:
+                rec["window_read"] = {"ok": False,
+                                      "error": "%s: %s" % (type(e).__name__, str(e)[:120])}
+        ok = (len(rec.get("years_ok", [])) == len(AEF_YEARS)
+              and rec.get("window_read", {}).get("ok") is True)
+        rec["reachable"] = bool(ok)
+        rec["status"] = "READY" if ok else "BLOCKED"
+    except Exception as e:
+        rec.update({"reachable": False, "status": "BLOCKED",
+                    "error": "%s: %s" % (type(e).__name__, str(e)[:160])})
+    return rec
+
+
 def probe_landtrendr() -> dict:
     return {"product": "landtrendr", "reachable": None,
             "family": "LANDSAT",
@@ -324,7 +397,8 @@ def preflight() -> int:
         "guard": install_guard(),
         "writes": [],
     }
-    report["products"] = [probe_stac_route(), probe_gee(), probe_gee_assets(), probe_landtrendr()]
+    report["products"] = [probe_stac_route(), probe_aef_gcs(), probe_gee(),
+                          probe_gee_assets(), probe_landtrendr()]
 
     need_gb = 3.5
     try:
@@ -335,19 +409,29 @@ def preflight() -> int:
     report["disk"] = {"free_gb": free_gb, "required_gb_estimate": need_gb,
                       "ok": (free_gb is None or free_gb > need_gb)}
 
-    stac = report["products"][0]
-    gee = report["products"][1]
-    report["readiness"] = {
-        # the 24 Sentinel-2 composites need only the STAC route
-        "composites": "READY" if (stac.get("ok") and report["disk"]["ok"]) else "BLOCKED",
-        # the 7 arms need Dynamic World, AEF and LandTrendr on top of that
-        "all_seven_arms": "READY" if (stac.get("ok") and gee.get("reachable") is True
-                                      and report["disk"]["ok"]) else "BLOCKED",
-        "blocking": [p["product"] for p in report["products"]
-                     if p.get("product") in ("earthengine", "landtrendr")
-                     and p.get("reachable") is not True],
+    stac, aef, gee = report["products"][0], report["products"][1], report["products"][2]
+    # Readiness is per arm, because the seven arms do not share a dependency.  AEF reaches the
+    # same product through GCS rather than Earth Engine (utils/aef_client.py:46), so lumping it
+    # with Dynamic World and LandTrendr overstated the blocker.
+    arms = {
+        "F3_dNBR": {"needs": "sentinel2_cogs", "ready": bool(stac.get("ok"))},
+        "I0_U_S": {"needs": "sentinel2_cogs", "ready": bool(stac.get("ok"))},
+        "TemporalMAE": {"needs": "sentinel2_cogs", "ready": bool(stac.get("ok"))},
+        "AEF": {"needs": "gcs_cog_vsicurl (no Earth Engine)", "ready": bool(aef.get("reachable"))},
+        "DynamicWorld": {"needs": "earth_engine", "ready": gee.get("reachable") is True},
+        "LandTrendr": {"needs": "earth_engine (Landsat family)",
+                       "ready": gee.get("reachable") is True},
     }
-    report["verdict"] = ("PREFLIGHT_OK" if report["readiness"]["all_seven_arms"] == "READY"
+    report["readiness"] = {
+        "composites": "READY" if (stac.get("ok") and report["disk"]["ok"]) else "BLOCKED",
+        "arms": arms,
+        "arms_ready": sorted(k for k, v in arms.items() if v["ready"]),
+        "arms_blocked": sorted(k for k, v in arms.items() if not v["ready"]),
+        "all_seven_arms": ("READY" if all(v["ready"] for v in arms.values())
+                           else "PARTIAL"),
+        "blocking": sorted({v["needs"] for k, v in arms.items() if not v["ready"]}),
+    }
+    report["verdict"] = ("PREFLIGHT_OK" if not report["readiness"]["arms_blocked"]
                          else ("PREFLIGHT_COMPOSITES_ONLY"
                                if report["readiness"]["composites"] == "READY"
                                else "PREFLIGHT_BLOCKED"))
@@ -361,19 +445,86 @@ def preflight() -> int:
 
 
 # --------------------------------------------------------------------------- build
-def run_composites() -> dict:
+def fetch_treecover() -> dict:
+    """Fetch ONLY treecover2000 for #27.  lossyear is never requested.
+
+    Hansen is served from a public GCS bucket, so this needs no Earth Engine project (which
+    is currently the blocked dependency).  The layer list is passed explicitly as a single
+    element: hansen_on_grid defaults to ("lossyear", "treecover2000") and would otherwise pull
+    the label raster, which the guard would then refuse.
+    """
+    import numpy as np
+    sys.path.insert(0, str(ROOT))
+    prepare_tls()
+    from utils.geo import build_grid
+    from utils.public_rasters import hansen_on_grid
+    from utils.raster_io import write_cog
+
+    cfg = load_cfg()
+    aoi = cfg["pilot_aoi"]
+    # Re-running the build must not silently replace a sealed input: if the raster is already
+    # on disk, its hash is returned and no request is made.  A resume therefore cannot change
+    # the treecover bytes that the mask was computed against.
+    existing = DATA / "raw" / "hansen" / f"{REGION}_treecover.tif"
+    if existing.exists():
+        return {"path": str(existing.relative_to(ROOT)), "sha256": sha256_of(existing),
+                "bytes": existing.stat().st_size, "reused": True,
+                "layers_requested": ["treecover2000"]}
+    # The GDAL/schannel backend on this machine cannot open a CA bundle living under a
+    # non-ASCII profile path ("C:\Users\赵航"), and vsicurl_env forces GDAL_HTTP_CAINFO to
+    # certifi's copy. The dev regions therefore carry source.tls_verify: false, and #27 must
+    # use the same acquisition path rather than a stricter one, or its inputs would not be
+    # comparable to the ones the transfer was validated on.
+    verify_tls = bool(cfg["source"].get("tls_verify", True))
+    grid = build_grid(float(aoi["center_lon"]), float(aoi["center_lat"]), float(aoi["size_m"]),
+                      crs_epsg=aoi.get("crs_epsg") or None,
+                      resolution_m=float(cfg["bands"]["analysis_resolution_m"]))
+    layers = hansen_on_grid(grid, layers=("treecover2000",), verify_tls=verify_tls)
+    tree = layers["treecover2000"].astype(np.uint16)
+    out = DATA / "raw" / "hansen" / f"{REGION}_treecover.tif"
+    write_cog(out, tree, grid, dtype="uint16", nodata=0, descriptions=["treecover2000"])
+    stray = [str(p) for p in (DATA / "raw" / "hansen").glob("*lossyear*")]
+    if stray:
+        raise SystemExit("REFUSED: a lossyear raster appeared in the build tree: " + stray[0])
+    return {"path": str(out.relative_to(ROOT)), "shape": list(tree.shape),
+            "sha256": sha256_of(out), "bytes": out.stat().st_size,
+            "layers_requested": ["treecover2000"],
+            "tls_verified": verify_tls,
+            "canopy_px_ge50": int((tree >= CANOPY_PCT).sum())}
+
+
+def quarter_complete(q: str) -> bool:
+    """A quarter counts as done only when all three staged outputs are present.
+
+    The builder writes reflectance/n_obs/valid through .partial + os.replace, so a file that
+    exists is complete by construction; requiring all three also rejects a quarter that died
+    between the first and the last replace.
+    """
+    d = DATA / "composites" / REGION / q
+    return all((d / n).exists() for n in ("reflectance.tif", "n_obs.tif", "valid.tif"))
+
+
+def run_composites(only_missing: bool = True) -> dict:
     log = OUT / "build_composites_27.log"
+    todo = [q for q in QUARTERS if not quarter_complete(q)] if only_missing else list(QUARTERS)
+    done = [q for q in QUARTERS if quarter_complete(q)]
+    if not todo:
+        return {"cmd": None, "returncode": 0, "log": str(log.relative_to(ROOT)),
+                "wall_seconds": 0.0, "quarters_built_now": [], "quarters_already_present": done}
     cmd = [sys.executable, "scripts/build_composites.py", "--config", str(CFG),
-           "--quarters", *QUARTERS, "--workers", "6",
+           "--quarters", *todo, "--workers", "6",
            "--max-scenes-per-quarter", str(MAX_SCENES_PER_QUARTER), "--verify-legend"]
     t0 = time.time()
-    with log.open("w", encoding="utf-8") as fh:
+    with log.open("a", encoding="utf-8") as fh:
+        fh.write("\n\n=== %s resume run: %d quarter(s) to build, %d already present ===\n"
+                 % (datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), len(todo), len(done)))
         fh.write(" ".join(cmd) + "\n\n")
         fh.flush()
         proc = subprocess.run(cmd, cwd=str(ROOT), stdout=fh, stderr=subprocess.STDOUT,
                               env=os.environ.copy())
     return {"cmd": " ".join(cmd[1:]), "returncode": proc.returncode,
-            "log": str(log.relative_to(ROOT)), "wall_seconds": round(time.time() - t0, 1)}
+            "log": str(log.relative_to(ROOT)), "wall_seconds": round(time.time() - t0, 1),
+            "quarters_built_now": todo, "quarters_already_present": done}
 
 
 def sha256_of(p: Path) -> str:
@@ -403,10 +554,22 @@ def build_support_mask() -> dict:
         .reshape(rows, CELL_PX, cols, CELL_PX).sum(axis=(1, 3))
 
     recs = []
+    missing = []
     for q in QUARTERS:
         valid_path = DATA / "composites" / REGION / q / "valid.tif"
         if not valid_path.exists():
-            raise SystemExit(f"REFUSED: missing composite for {q}: {valid_path}")
+            # A quarter with no scene under the frozen cloud ceiling produces no composite.
+            # 2020Q1 is exactly that case (0 scenes at <65%, 2 at <80%, 36 at <100%).  Raising
+            # the ceiling is forbidden by build_scope.compositing_contract, so the quarter is
+            # kept in the mask with zero valid pixels rather than silently dropped.
+            missing.append(q)
+            for r in range(rows):
+                for c in range(cols):
+                    recs.append({"region": REGION, "cell_row": r, "cell_col": c,
+                                 "year": int(q[:4]), "quarter": q,
+                                 "valid_px": 0, "sub_canopy_share": 0.0,
+                                 "pass_mask": False, "composite_present": False})
+            continue
         with rasterio.open(valid_path) as ds:
             v = ds.read(1) > 0
         valid_cells = v[: rows * CELL_PX, : cols * CELL_PX] \
@@ -419,14 +582,128 @@ def build_support_mask() -> dict:
                              "year": int(q[:4]), "quarter": q,
                              "valid_px": vp, "sub_canopy_share": round(share, 6),
                              "pass_mask": bool(vp >= MIN_VALID_PX
-                                               and share >= MIN_SUB_CANOPY_SHARE)})
+                                               and share >= MIN_SUB_CANOPY_SHARE),
+                             "composite_present": True})
     df = pd.DataFrame(recs)
     out = OUT / "support_mask.parquet"
     df.to_parquet(out, index=False)
+    by_q = df.groupby("quarter")["valid_px"].max()
+    zero_valid = sorted(q for q, v in by_q.items() if int(v) == 0)
     return {"path": str(out.relative_to(ROOT)), "rows": int(len(df)),
             "pass_rows": int(df["pass_mask"].sum()), "sha256": sha256_of(out),
             "cell_px": CELL_PX, "min_valid_px": MIN_VALID_PX,
-            "min_sub_canopy_share": MIN_SUB_CANOPY_SHARE}
+            "min_sub_canopy_share": MIN_SUB_CANOPY_SHARE,
+            "quarters_requested": len(QUARTERS),
+            "quarters_with_composite": len(QUARTERS) - len(missing),
+            "quarters_without_composite": missing,
+            "quarters_zero_valid": zero_valid,
+            "note_missing": ("该季度在冻结云量上限下无可用景，按 build_scope.compositing_contract "
+                             "不得放宽上限，故保留在掩膜中、valid_px=0、pass_mask=false；"
+                             "T_pair_yoy 只用 Q4（回退 Q3），主读出不受影响。")}
+
+
+def _cell_counts(mask: "np.ndarray", rows: int, cols: int) -> "np.ndarray":
+    """Sum a boolean raster into 640 m cells, C order, matching the readout's to_cells()."""
+    return (mask[: rows * CELL_PX, : cols * CELL_PX]
+            .reshape(rows, CELL_PX, cols, CELL_PX).sum(axis=(1, 3)).reshape(-1))
+
+
+def q4_fallback_diagnostic() -> dict:
+    """Per-year Q4 availability and the {Y-1}Q4 -> {Y-1}Q3 fallback rate for #27.
+
+    Replicates the reference selection of T_pair_yoy exactly as the readout implements it
+    (utils/bitemporal_detector.py:602, data/scratch/bitemporal_external_20261206/
+    03_build_features_FIXED.py:208): a cell takes {Y-1}Q4 when the canopy-valid share is
+    >= 0.25, otherwise {Y-1}Q3, otherwise it is unusable.
+
+    Reads treecover + valid.tif only.  No lossyear, no scores: this is support accounting,
+    so it is admissible before the label-count gate.
+    """
+    import numpy as np
+    import rasterio
+
+    CANOPY_LO, CANOPY_HI = 30, 255          # the readout's canopy mask
+    MIN_REF_SHARE = 0.25                    # 03_build_features_FIXED.py:43
+
+    tree_path = DATA / "raw" / "hansen" / f"{REGION}_treecover.tif"
+    with rasterio.open(tree_path) as ds:
+        tc = ds.read(1)
+    h, w = tc.shape
+    rows, cols = h // CELL_PX, w // CELL_PX
+    canopy = (tc > CANOPY_LO) & (tc < CANOPY_HI)
+    canopy_cells = _cell_counts(canopy, rows, cols).astype(np.float64)
+    denom = np.maximum(canopy_cells, 1.0)
+
+    share: dict[str, "np.ndarray"] = {}
+    present: dict[str, bool] = {}
+    pixel_fraction: dict[str, float] = {}
+    for q in QUARTERS:
+        vpath = DATA / "composites" / REGION / q / "valid.tif"
+        present[q] = vpath.exists()
+        if not present[q]:
+            continue
+        with rasterio.open(vpath) as ds:
+            v = ds.read(1) > 0
+        share[q] = _cell_counts(canopy & v, rows, cols).astype(np.float64) / denom
+        mpath = DATA / "composites" / REGION / q / "meta.json"
+        if mpath.exists():
+            pixel_fraction[q] = json.loads(mpath.read_text(encoding="utf-8")) \
+                .get("valid_pixel_fraction")
+
+    years = []
+    for y in YEARS:
+        rec: dict = {"year": y, "target_quarter": f"{y}Q4",
+                     "target_q4_present": present.get(f"{y}Q4", False),
+                     "target_q4_valid_pixel_fraction": pixel_fraction.get(f"{y}Q4")}
+        ref_q4, ref_q3 = f"{y-1}Q4", f"{y-1}Q3"
+        chosen = np.full(rows * cols, -1, dtype=int)
+        order = [q for q in (ref_q4, ref_q3) if q in share]
+        for i, q in enumerate(order):
+            chosen[(chosen < 0) & (share[q] >= MIN_REF_SHARE)] = i
+        target_ok = (share[f"{y}Q4"] >= MIN_REF_SHARE) if f"{y}Q4" in share \
+            else np.zeros(rows * cols, dtype=bool)
+        usable = (chosen >= 0) & target_ok
+        rec.update({
+            "reference_candidates_available": order,
+            "reference_from_q4_cells": int((chosen == 0).sum()) if order else 0,
+            "reference_from_q3_cells": int((chosen == 1).sum()) if len(order) > 1 else 0,
+            "reference_unusable_cells": int((chosen < 0).sum()),
+            "target_q4_cells_passing": int(target_ok.sum()),
+            "usable_cells": int(usable.sum()),
+            "fallback_triggered": bool(len(order) > 1 and (chosen == 1).any()),
+        })
+        if f"{y}Q4" in share:
+            s = share[f"{y}Q4"]
+            rec["target_q4_share_median"] = round(float(np.median(s)), 4)
+            rec["target_q4_cells_ge_0p25"] = int((s >= MIN_REF_SHARE).sum())
+        years.append(rec)
+
+    by_quarter = {q: {"present": present[q],
+                      "valid_pixel_fraction": pixel_fraction.get(q),
+                      "cells_ge_0p25": (int((share[q] >= MIN_REF_SHARE).sum())
+                                        if q in share else None)}
+                  for q in QUARTERS}
+
+    fallback_years = [r["year"] for r in years if r["fallback_triggered"]]
+    unusable_years = [r["year"] for r in years if r["usable_cells"] == 0]
+    return {
+        "utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "region": REGION,
+        "purpose": "T_pair_yoy 的 Q4→Q3 回退频率；封存前披露，不参与判定",
+        "reads": ["treecover2000 (static)", "composites/*/valid.tif"],
+        "reads_labels": False,
+        "canopy_rule": f"treecover2000 > {CANOPY_LO} and < {CANOPY_HI} (readout's canopy mask)",
+        "min_reference_share": MIN_REF_SHARE,
+        "target_years_scorable": [r["year"] for r in years if r["usable_cells"] > 0],
+        "years_with_fallback": fallback_years,
+        "years_unusable": unusable_years,
+        "by_year": years,
+        "by_quarter": by_quarter,
+        "note_zh": ("回退是逐格发生的，不是逐年：同一目标年可以一部分格用 {Y-1}Q4、另一部分格回退到 "
+                    "{Y-1}Q3。因此『触发回退的年份』指该年至少有一个格回退。"
+                    "2019 年没有 2018 年的合成（不在冻结的 24 季窗口内），故其参照不可用、不可评分，"
+                    "与协议中『I0 的年份为 T_pair_yoy 可达者』一致。"),
+    }
 
 
 def seal() -> int:
@@ -440,6 +717,18 @@ def seal() -> int:
     if forbidden:
         raise SystemExit("REFUSED: lossyear raster present in the build tree: " + forbidden[0])
 
+    # Everything the build depended on that is not a raster, hashed so the record is checkable.
+    resolved = load_cfg()
+    side_inputs = {}
+    for name, path in (("config_raw", CFG),
+                       ("q4_fallback_diagnostic", OUT / "Q4_FALLBACK_DIAGNOSTIC_27.json"),
+                       ("input_provenance", OUT / "INPUT_PROVENANCE_27.json"),
+                       ("deviations", REP / "DEVIATIONS.md"),
+                       ("preflight", OUT / "PREFLIGHT_27.json")):
+        side_inputs[name] = ({"path": str(path.relative_to(ROOT)), "sha256": sha256_of(path)}
+                             if path.exists() else {"path": str(path.relative_to(ROOT)),
+                                                    "sha256": None, "status": "ABSENT"})
+
     rec = {
         "utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "region": REGION,
@@ -451,14 +740,25 @@ def seal() -> int:
         "lossyear_rasters_in_tree": 0,
         "scoring": "NOT_PERFORMED",
         "labels_read": "NONE",
+        "resolved_params": {
+            "window_t": int(resolved["dataset"]["window_t"]),
+            "window_stride": int(resolved["dataset"]["window_stride"]),
+            "patch_px": int(resolved["dataset"]["patch_px"]),
+            "max_cloud_cover_percent": resolved["source"].get("max_cloud_cover_percent"),
+            "tls_verify": resolved["source"].get("tls_verify"),
+            "composite_aggregator": resolved["composite"].get("aggregator"),
+            "note_zh": ("window_stride 取 2 而非基线的 4，见 DEVIATIONS.md 的 N2；"
+                        "tls_verify=false 的补偿控制见 input_provenance。"),
+        },
+        "side_inputs": side_inputs,
     }
     (OUT / "BUILD_SEAL.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
     mask = build_support_mask()
     (OUT / "SUPPORT_MASK.json").write_text(json.dumps(mask, ensure_ascii=False, indent=1),
                                            encoding="utf-8")
-    print(json.dumps({"n_rasters": rec["n_rasters"], "support_mask": mask}, ensure_ascii=False,
-                     indent=1))
+    print(json.dumps({"n_rasters": rec["n_rasters"], "resolved_params": rec["resolved_params"],
+                      "support_mask": mask}, ensure_ascii=False, indent=1))
     print("\n[next] support_mask 已落盘：先追加 RESOLVED 记录，再跑 label_count_gate，"
           "在此之前不得计算任何分数。")
     return 0
@@ -466,19 +766,37 @@ def seal() -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("action", choices=["preflight", "build", "seal"])
+    ap.add_argument("action", choices=["preflight", "build", "composites", "treecover",
+                                       "q4diag", "seal"])
     a = ap.parse_args()
     if a.action == "preflight":
         return preflight()
+    if a.action == "treecover":
+        print(json.dumps(fetch_treecover(), ensure_ascii=False, indent=1))
+        return 0
+    if a.action == "q4diag":
+        OUT.mkdir(parents=True, exist_ok=True)
+        install_guard()
+        rec = q4_fallback_diagnostic()
+        path = OUT / "Q4_FALLBACK_DIAGNOSTIC_27.json"
+        path.write_text(json.dumps(rec, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(rec, ensure_ascii=False, indent=1))
+        print(f"\n[q4diag] -> {path.relative_to(ROOT)}")
+        return 0
     if a.action == "seal":
         return seal()
     OUT.mkdir(parents=True, exist_ok=True)
     install_guard()
     check_freeze()
+    print(json.dumps(fetch_treecover(), ensure_ascii=False, indent=1))
     res = run_composites()
     print(json.dumps(res, ensure_ascii=False, indent=1))
     if res["returncode"] != 0:
         raise SystemExit(f"REFUSED: build_composites failed, see {res['log']}")
+    if a.action == "composites":
+        # seal is deliberately NOT called here: the Q4/Q3 fallback diagnostic must be
+        # computed and disclosed before the mask is sealed.
+        return 0
     return seal()
 
 

@@ -1,0 +1,5 @@
+seal OK  seq=11  d8b75018f74d5107193bfe357311f3054dce5967a50bf8faf81e28fd3c16066a
+chain OK  8 chained records, head=16
+superseded seals: [1, 4, 6, 7, 9]
+retired: [8]
+pending  ['support_mask', 'sample_list', 'operator_S_weights']

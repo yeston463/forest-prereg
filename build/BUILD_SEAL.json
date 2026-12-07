@@ -1,0 +1,508 @@
+{
+ "utc": "2026-12-07T01:38:02Z",
+ "region": "gx_reserved_27",
+ "n_rasters": 73,
+ "total_bytes": 1406377840,
+ "rasters": [
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q1\\n_obs.tif",
+   "sha256": "ea20870b316e9ada92068de4d5be3309ad1acad9c3bc7d4133087fe76e6c3e0b",
+   "bytes": 189374
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q1\\reflectance.tif",
+   "sha256": "2cfc722cf492c7df7e14d751892f9c720a0735953b8746f064c9ba3ac1011090",
+   "bytes": 57030385
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q1\\valid.tif",
+   "sha256": "3ea965c6b92f98ab1148a4324cff5a403a6bc52355ee755324dda4483f615001",
+   "bytes": 115376
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q2\\n_obs.tif",
+   "sha256": "1fd2ad8d1274736d28ef0cc30cf6d68ae9dce033777b27126d02f793ee9fe559",
+   "bytes": 141188
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q2\\reflectance.tif",
+   "sha256": "e09fc79165e2a647e9399da4089e3e688cb21ef159ad192f5f704f365f335d6d",
+   "bytes": 62456515
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q2\\valid.tif",
+   "sha256": "aba8dc3691e831bb50cb66c293d17971098db8b4ad69a08700e86040f6a7d79e",
+   "bytes": 35616
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q3\\n_obs.tif",
+   "sha256": "ca7f909cb0a8e8c3e2839eba4f1adb66e255f7b8a11355521f16638a26b3bba7",
+   "bytes": 79442
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q3\\reflectance.tif",
+   "sha256": "0bf0180581d6aae632892b4dbb6813b0e91dd4a8f6c02b2701a41f2de70b751a",
+   "bytes": 66171927
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q3\\valid.tif",
+   "sha256": "f9e19bc3d37a2cedf6090868cc99cac225cad32b3246a4d969c8db053d232ff3",
+   "bytes": 12024
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q4\\n_obs.tif",
+   "sha256": "c0c79e3148e9063579fc8ae44eff0a264c470bc96db4ccdfa96323a898c7dd8c",
+   "bytes": 85910
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q4\\reflectance.tif",
+   "sha256": "c40448d3df30d1c64abd09124b34172298be32eb63a93da276212e70c3a4b772",
+   "bytes": 65773597
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2019Q4\\valid.tif",
+   "sha256": "091a2f6583100180729c9f96d15ab878e61e118ff35962b595f13b738dbde3a9",
+   "bytes": 10834
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q1\\n_obs.tif",
+   "sha256": "c5bba3dbde29745581998bdc15c080d46211f6873a88311c99636966c26f97a5",
+   "bytes": 9650
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q1\\reflectance.tif",
+   "sha256": "366809672e5b041f0bfce2f5a76e57d35ce0afece446b3dbe30d72de7c2662ed",
+   "bytes": 83753
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q1\\valid.tif",
+   "sha256": "6ff4acf6ab779435d2dbce5cb6fa1d8c5b690f62fdc7ca73ea531856d923eb2f",
+   "bytes": 5586
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q2\\n_obs.tif",
+   "sha256": "cc1fb2a0b2ed97cf9c7212daecb31b92d758d1861803e344ece7a5eef616ef8a",
+   "bytes": 179196
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q2\\reflectance.tif",
+   "sha256": "5b0c97e914d96d2524dffea38563209625786a996316702736b6d6950b678ee6",
+   "bytes": 66627583
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q2\\valid.tif",
+   "sha256": "4c103c424c7d68b43368eb06014b10cfec7b0169b78c9aa45e129d8be3f103be",
+   "bytes": 14648
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q3\\n_obs.tif",
+   "sha256": "eccb262d9db5e49a845cff830754c4cfc7a58085c400ab3f42249af5e739469e",
+   "bytes": 132902
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q3\\reflectance.tif",
+   "sha256": "81073035e04783e39c4f7035ac2f6d1f8c02478d36274e2ab5d7b09ef81b42ae",
+   "bytes": 66568559
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q3\\valid.tif",
+   "sha256": "deb1f181fccb72f0c566fd9f3ee9888669ce9c2de2fd0bc7d00e6d6206817030",
+   "bytes": 12200
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q4\\n_obs.tif",
+   "sha256": "b1667f881f5fbc15bfa801b2dd464c7cebf1e0510bb867f55c21d74e7686fb05",
+   "bytes": 66068
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q4\\reflectance.tif",
+   "sha256": "b0211af8f91a8298d808bef2d0b4169a1d92534046d4e7f6c1733871e39ccac9",
+   "bytes": 65587845
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2020Q4\\valid.tif",
+   "sha256": "6fdd764e5505234577b590918d49d1fc2a7c552b31c68ab92ba4ba50ef240fa4",
+   "bytes": 10562
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q1\\n_obs.tif",
+   "sha256": "5b444a19f2560f62e2e8ebbce6f7bb6a2bf4ea5f7e7d8ea2d8d529fea42c615d",
+   "bytes": 220580
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q1\\reflectance.tif",
+   "sha256": "38f3a1b8b458b420a53511ec4e08424a0570d144ab91b2b55f592d639bfe1305",
+   "bytes": 63543047
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q1\\valid.tif",
+   "sha256": "f10f156ac4c03bfc99acbbd0d763d4d07f2ffbd22a7d5c9d5331a1009e7071cc",
+   "bytes": 25010
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q2\\n_obs.tif",
+   "sha256": "63364aa371b90902ca5ff160df3ddf65677d248f5bbebecbc6757772ba562f6b",
+   "bytes": 58682
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q2\\reflectance.tif",
+   "sha256": "d0eed71336d477b98717e61cb464bcc6a87e2e079625723eef04a3fa0a521bfc",
+   "bytes": 66616293
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q2\\valid.tif",
+   "sha256": "945612f7a5dc6a1deee004a5969b9dccebe8ccf4fcaad1d4e0b83f7e9048c183",
+   "bytes": 13388
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q3\\n_obs.tif",
+   "sha256": "67684e6d15df78924e76ea5b2473cac4f784bbe90fb8f8026dbc95429ed51b0f",
+   "bytes": 120282
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q3\\reflectance.tif",
+   "sha256": "924a542c9a9bea49d74dfb9660a5d07cd4e8d8c8cad80dc400ab0aa340e167f3",
+   "bytes": 66161403
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q3\\valid.tif",
+   "sha256": "dde2dc2ec445804f120ad9bcb4dd0082f0d81e0e2ee0d0d4d1a7829610824957",
+   "bytes": 11306
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q4\\n_obs.tif",
+   "sha256": "d806af5522a29f9d573b7df5b32bc7cd82aea1fd1a5c30f46db4668d877a2c40",
+   "bytes": 60036
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q4\\reflectance.tif",
+   "sha256": "d7949c0186e877b10a2c9b1cad074a3d642e8e9aefb5f910ebea6493f4f63395",
+   "bytes": 64947839
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2021Q4\\valid.tif",
+   "sha256": "f20ed2991ef33e1b6efb31b3641b7851510b9a11389169f4d5b8f0fd5d3074e7",
+   "bytes": 16106
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q1\\n_obs.tif",
+   "sha256": "8739baffc700b7632c20eeec87e423a299f8c3d904f8f505dc9703dcb18f4411",
+   "bytes": 24234
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q1\\reflectance.tif",
+   "sha256": "4804b8a456314a1ee3cff744bb53c4595bcbe82798a1eca7227a0192fbfb9f98",
+   "bytes": 3082057
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q1\\valid.tif",
+   "sha256": "0db7daf8deb05102a8ad11fc73edc6bc675bf3259a8d3b80db0299cc530db756",
+   "bytes": 18722
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q2\\n_obs.tif",
+   "sha256": "b8dad28489131242c6622c79a1b2b24097599414d6d56a0414ee9eb136c337e5",
+   "bytes": 129136
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q2\\reflectance.tif",
+   "sha256": "3fae2ca244415195a7fa9089a44569cf6e8773575d1823a1d907a4221b8a9a5d",
+   "bytes": 57676777
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q2\\valid.tif",
+   "sha256": "9a7d25c516a0b0d4b9a845e1b47440e8c5e3ee4917a39944472bee90ff207c10",
+   "bytes": 50700
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q3\\n_obs.tif",
+   "sha256": "700ef32a0f61674fb66aaaa9feff19426298d4ff1663cfa24c97ac42423514a9",
+   "bytes": 65340
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q3\\reflectance.tif",
+   "sha256": "63c9368f21cd01324b874547eebc66151682554a0a405bb036ff798b4cd38313",
+   "bytes": 65950477
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q3\\valid.tif",
+   "sha256": "5aa6a3c69a23cd608a2384170ca8e6b5bcb9837d0b6d045aaf9cca70ec5d30bb",
+   "bytes": 11802
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q4\\n_obs.tif",
+   "sha256": "a77edfb1dfecbf6b8e384a254d2b44be9cf5072303136e820dc9aa32acbca2f5",
+   "bytes": 65310
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q4\\reflectance.tif",
+   "sha256": "4fa81aa05d6f2ab6d402fbcb2733c01ead9c4aa1125d0119e8929c75b0cb5f91",
+   "bytes": 65782149
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2022Q4\\valid.tif",
+   "sha256": "0ec95849c2a6d331e98f58f1560813f1871abcd629b75062ff812878024086e5",
+   "bytes": 11090
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q1\\n_obs.tif",
+   "sha256": "a2462f546a8aa6832eda0b6d63e98852c24216417d18bd384f4feab709e56f83",
+   "bytes": 127080
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q1\\reflectance.tif",
+   "sha256": "24aca79f3ad357e8d0d5b7b66c668b14c35678e7b523a341ea7b3a1b503137aa",
+   "bytes": 64961737
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q1\\valid.tif",
+   "sha256": "69e6c1f4bf9d40a2955ea5de086813fbc2a20a415a9e8873dc2d072c584f6945",
+   "bytes": 11964
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q2\\n_obs.tif",
+   "sha256": "cd3fd34c654229fbf2e05aff857bdf1635f6ca230a339ef245db81cfc53aeb57",
+   "bytes": 139702
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q2\\reflectance.tif",
+   "sha256": "df505ff05bfe057f2306ad9093d9a616b37b5b52f5be64cd8f9536a05f4f547f",
+   "bytes": 65804519
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q2\\valid.tif",
+   "sha256": "bccddf6e96f9ab4c7782b8076333b3c9bfbb8667f1bb4473a3d25e7b4c833125",
+   "bytes": 18998
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q3\\n_obs.tif",
+   "sha256": "9cc05396af36bbdd605495f2bf825883061a66c41827e2fb8e4c81148dc7bdad",
+   "bytes": 126010
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q3\\reflectance.tif",
+   "sha256": "1ed58f2fc26a7f91e47bf48cd2e807bfc8e5e5da7586827a3fa118d951c42df0",
+   "bytes": 54289571
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q3\\valid.tif",
+   "sha256": "8f74f71f986d7c0ccb495ed2d9d371c7a4850af62ecfb81e9477ce26dca4aad2",
+   "bytes": 54548
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q4\\n_obs.tif",
+   "sha256": "870c075bd33e96aaaf5c360c10cc9cf80a0c18cd064a54a7fed9672bf4174c51",
+   "bytes": 31890
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q4\\reflectance.tif",
+   "sha256": "13467410e999dea2f045113e9eaecd01663e06e82b268fc4bb97710a1e691fd9",
+   "bytes": 65720899
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2023Q4\\valid.tif",
+   "sha256": "23b3908c733a66ba0bbf480ac1708c35a416fe1130c000a2b1cb65a79e6a21cb",
+   "bytes": 10212
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q1\\n_obs.tif",
+   "sha256": "8673348cd8fae976641b454d0911de197cea42af8540e331e1e51d36b0e98cb6",
+   "bytes": 133046
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q1\\reflectance.tif",
+   "sha256": "a20522c270da9eb5e00e239250457646d7d19188cf851773460c3de4b4b025fd",
+   "bytes": 48718897
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q1\\valid.tif",
+   "sha256": "e3d700890410e9ad43bf2e0ff8e06373b4c9bbb56e4f44bad8309500e528ac92",
+   "bytes": 72878
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q2\\n_obs.tif",
+   "sha256": "0557c1ea8741abf393061fa4bf907938de48c7b9be1d0158e61b8a1a2558f03c",
+   "bytes": 112724
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q2\\reflectance.tif",
+   "sha256": "0fe4ac7723b3d4fc4b41d44c6cd7ce6a2853687796d6634508a57e625f605c32",
+   "bytes": 66710823
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q2\\valid.tif",
+   "sha256": "c99bf508ae7876202991ef2134069743ea108185cfa72d606b924e3255daad7d",
+   "bytes": 11834
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q3\\n_obs.tif",
+   "sha256": "c10af3767be4d6da48f6f0db304bdc4c9e4fc4d4d54ef2d8eea29b2f8ecd7892",
+   "bytes": 175762
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q3\\reflectance.tif",
+   "sha256": "62ad786982e863d943897ba90507a467a34cef6fa23ddb539ec19ec7c1954ddf",
+   "bytes": 66433269
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q3\\valid.tif",
+   "sha256": "2e5a6fb2463e68acb56458c66af9c288f367df994e46a789593c6ca282ef690b",
+   "bytes": 16138
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q4\\n_obs.tif",
+   "sha256": "868bd193610d09cb0902170d20d4ddd35ef074a7f8a0b83f7d90ad206a59ca72",
+   "bytes": 66490
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q4\\reflectance.tif",
+   "sha256": "f48c671f49f7c836d3673b94c207306dc1ceba2df23983ca2c8e8f2d48de40c0",
+   "bytes": 65874563
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\composites\\gx_reserved_27\\2024Q4\\valid.tif",
+   "sha256": "58e6f42dc9c856bb4cf1fe8031e1772d6fa19c57f9ded789ca5019b4a2cbf6a8",
+   "bytes": 14856
+  },
+  {
+   "path": "data\\ablation_27\\gx_reserved_27\\raw\\hansen\\gx_reserved_27_treecover.tif",
+   "sha256": "4a84658363bd41389ff7064aa1a6ff2e80161d75f98df94dca91053e20290813",
+   "bytes": 676924
+  }
+ ],
+ "guard": {
+  "probe_blocked": true,
+  "attempts": [
+   {
+    "pid": 15552,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 15552,
+    "path": "anything/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 15552,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 32224,
+    "path": "x/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 15552,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 15552,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 15552,
+    "path": "probe/gx_reserved_27_lossyear_2019.tif"
+   },
+   {
+    "pid": 20484,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 20484,
+    "path": "anything/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 20484,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 36044,
+    "path": "x/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 20484,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 20484,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 20484,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 20484,
+    "path": "probe/gx_reserved_27_lossyear_2019.tif"
+   },
+   {
+    "pid": 30068,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 29916,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 22840,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 14380,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 7464,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 34464,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 3688,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 37628,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 36056,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   }
+  ]
+ },
+ "lossyear_rasters_in_tree": 0,
+ "scoring": "NOT_PERFORMED",
+ "labels_read": "NONE",
+ "resolved_params": {
+  "window_t": 8,
+  "window_stride": 2,
+  "patch_px": 64,
+  "max_cloud_cover_percent": 65,
+  "tls_verify": false,
+  "composite_aggregator": "mean",
+  "note_zh": "window_stride 取 2 而非基线的 4，见 DEVIATIONS.md 的 N2；tls_verify=false 的补偿控制见 input_provenance。"
+ },
+ "side_inputs": {
+  "config_raw": {
+   "path": "data\\reports_v2\\ablation_freeze_20261206\\configs\\region_gx_reserved_27.yaml",
+   "sha256": "d1b109f4ce44347677c76e5a76b1a1d11c2189e1bd850ad70e811fde81e0c9ac"
+  },
+  "q4_fallback_diagnostic": {
+   "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\Q4_FALLBACK_DIAGNOSTIC_27.json",
+   "sha256": "fd7d3db1d486978995510182c708e2b7fa956710ebecfb81cf95f7d222cae3c9"
+  },
+  "input_provenance": {
+   "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\INPUT_PROVENANCE_27.json",
+   "sha256": "b719bb18bca75285c2047609d4c4de7ec770e3ba9ce8326fd7741007fb90b471"
+  },
+  "deviations": {
+   "path": "data\\reports_v2\\ablation_freeze_20261206\\DEVIATIONS.md",
+   "sha256": "46cd0c5823b9874dca6c0bd74272ae91d97beb60eb003de0f5fd2332f83d6191"
+  },
+  "preflight": {
+   "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\PREFLIGHT_27.json",
+   "sha256": "b3261fd79ce76457dfe3c57e9afd60db15ca4e4e658a5f8833de6b28df444dc9"
+  }
+ }
+}

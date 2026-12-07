@@ -1,0 +1,16 @@
+{
+ "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\support_mask.parquet",
+ "rows": 23064,
+ "pass_rows": 19819,
+ "sha256": "dee0cbb12a5156b14cfb351b472e2d51a3ba423f9988a69acf93b9ba3c51802b",
+ "cell_px": 64,
+ "min_valid_px": 16,
+ "min_sub_canopy_share": 0.5,
+ "quarters_requested": 24,
+ "quarters_with_composite": 24,
+ "quarters_without_composite": [],
+ "quarters_zero_valid": [
+  "2020Q1"
+ ],
+ "note_missing": "该季度在冻结云量上限下无可用景，按 build_scope.compositing_contract 不得放宽上限，故保留在掩膜中、valid_px=0、pass_mask=false；T_pair_yoy 只用 Q4（回退 Q3），主读出不受影响。"
+}

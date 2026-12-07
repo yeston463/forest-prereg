@@ -1,0 +1,253 @@
+{
+ "utc": "2026-12-07T01:33:10Z",
+ "region": "gx_reserved_27",
+ "purpose": "T_pair_yoy 的 Q4→Q3 回退频率；封存前披露，不参与判定",
+ "reads": [
+  "treecover2000 (static)",
+  "composites/*/valid.tif"
+ ],
+ "reads_labels": false,
+ "canopy_rule": "treecover2000 > 30 and < 255 (readout's canopy mask)",
+ "min_reference_share": 0.25,
+ "target_years_scorable": [
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "years_with_fallback": [],
+ "years_unusable": [
+  2019
+ ],
+ "by_year": [
+  {
+   "year": 2019,
+   "target_quarter": "2019Q4",
+   "target_q4_present": true,
+   "target_q4_valid_pixel_fraction": 0.9978115942028986,
+   "reference_candidates_available": [],
+   "reference_from_q4_cells": 0,
+   "reference_from_q3_cells": 0,
+   "reference_unusable_cells": 961,
+   "target_q4_cells_passing": 960,
+   "usable_cells": 0,
+   "fallback_triggered": false,
+   "target_q4_share_median": 1.0,
+   "target_q4_cells_ge_0p25": 960
+  },
+  {
+   "year": 2020,
+   "target_quarter": "2020Q4",
+   "target_q4_present": true,
+   "target_q4_valid_pixel_fraction": 0.9985142428785607,
+   "reference_candidates_available": [
+    "2019Q4",
+    "2019Q3"
+   ],
+   "reference_from_q4_cells": 960,
+   "reference_from_q3_cells": 0,
+   "reference_unusable_cells": 1,
+   "target_q4_cells_passing": 960,
+   "usable_cells": 960,
+   "fallback_triggered": false,
+   "target_q4_share_median": 1.0,
+   "target_q4_cells_ge_0p25": 960
+  },
+  {
+   "year": 2021,
+   "target_quarter": "2021Q4",
+   "target_q4_present": true,
+   "target_q4_valid_pixel_fraction": 0.9890414792603698,
+   "reference_candidates_available": [
+    "2020Q4",
+    "2020Q3"
+   ],
+   "reference_from_q4_cells": 960,
+   "reference_from_q3_cells": 0,
+   "reference_unusable_cells": 1,
+   "target_q4_cells_passing": 960,
+   "usable_cells": 960,
+   "fallback_triggered": false,
+   "target_q4_share_median": 1.0,
+   "target_q4_cells_ge_0p25": 960
+  },
+  {
+   "year": 2022,
+   "target_quarter": "2022Q4",
+   "target_q4_present": true,
+   "target_q4_valid_pixel_fraction": 0.9979470264867566,
+   "reference_candidates_available": [
+    "2021Q4",
+    "2021Q3"
+   ],
+   "reference_from_q4_cells": 960,
+   "reference_from_q3_cells": 0,
+   "reference_unusable_cells": 1,
+   "target_q4_cells_passing": 960,
+   "usable_cells": 960,
+   "fallback_triggered": false,
+   "target_q4_share_median": 1.0,
+   "target_q4_cells_ge_0p25": 960
+  },
+  {
+   "year": 2023,
+   "target_quarter": "2023Q4",
+   "target_q4_present": true,
+   "target_q4_valid_pixel_fraction": 0.9989235382308845,
+   "reference_candidates_available": [
+    "2022Q4",
+    "2022Q3"
+   ],
+   "reference_from_q4_cells": 960,
+   "reference_from_q3_cells": 0,
+   "reference_unusable_cells": 1,
+   "target_q4_cells_passing": 960,
+   "usable_cells": 960,
+   "fallback_triggered": false,
+   "target_q4_share_median": 1.0,
+   "target_q4_cells_ge_0p25": 960
+  },
+  {
+   "year": 2024,
+   "target_quarter": "2024Q4",
+   "target_q4_present": true,
+   "target_q4_valid_pixel_fraction": 0.9962543728135932,
+   "reference_candidates_available": [
+    "2023Q4",
+    "2023Q3"
+   ],
+   "reference_from_q4_cells": 960,
+   "reference_from_q3_cells": 0,
+   "reference_unusable_cells": 1,
+   "target_q4_cells_passing": 960,
+   "usable_cells": 960,
+   "fallback_triggered": false,
+   "target_q4_share_median": 1.0,
+   "target_q4_cells_ge_0p25": 960
+  }
+ ],
+ "by_quarter": {
+  "2019Q1": {
+   "present": true,
+   "valid_pixel_fraction": 0.8815362318840579,
+   "cells_ge_0p25": 959
+  },
+  "2019Q2": {
+   "present": true,
+   "valid_pixel_fraction": 0.9254640179910045,
+   "cells_ge_0p25": 934
+  },
+  "2019Q3": {
+   "present": true,
+   "valid_pixel_fraction": 0.9979155422288856,
+   "cells_ge_0p25": 960
+  },
+  "2019Q4": {
+   "present": true,
+   "valid_pixel_fraction": 0.9978115942028986,
+   "cells_ge_0p25": 960
+  },
+  "2020Q1": {
+   "present": true,
+   "valid_pixel_fraction": 0.0,
+   "cells_ge_0p25": 0
+  },
+  "2020Q2": {
+   "present": true,
+   "valid_pixel_fraction": 0.9964385307346327,
+   "cells_ge_0p25": 960
+  },
+  "2020Q3": {
+   "present": true,
+   "valid_pixel_fraction": 0.9977946026986507,
+   "cells_ge_0p25": 960
+  },
+  "2020Q4": {
+   "present": true,
+   "valid_pixel_fraction": 0.9985142428785607,
+   "cells_ge_0p25": 960
+  },
+  "2021Q1": {
+   "present": true,
+   "valid_pixel_fraction": 0.9715312343828086,
+   "cells_ge_0p25": 960
+  },
+  "2021Q2": {
+   "present": true,
+   "valid_pixel_fraction": 0.9963543228385807,
+   "cells_ge_0p25": 960
+  },
+  "2021Q3": {
+   "present": true,
+   "valid_pixel_fraction": 0.9977931034482759,
+   "cells_ge_0p25": 960
+  },
+  "2021Q4": {
+   "present": true,
+   "valid_pixel_fraction": 0.9890414792603698,
+   "cells_ge_0p25": 960
+  },
+  "2022Q1": {
+   "present": true,
+   "valid_pixel_fraction": 0.042822588705647174,
+   "cells_ge_0p25": 58
+  },
+  "2022Q2": {
+   "present": true,
+   "valid_pixel_fraction": 0.8638530734632683,
+   "cells_ge_0p25": 904
+  },
+  "2022Q3": {
+   "present": true,
+   "valid_pixel_fraction": 0.9978580709645177,
+   "cells_ge_0p25": 960
+  },
+  "2022Q4": {
+   "present": true,
+   "valid_pixel_fraction": 0.9979470264867566,
+   "cells_ge_0p25": 960
+  },
+  "2023Q1": {
+   "present": true,
+   "valid_pixel_fraction": 0.99468015992004,
+   "cells_ge_0p25": 960
+  },
+  "2023Q2": {
+   "present": true,
+   "valid_pixel_fraction": 0.9689315342328836,
+   "cells_ge_0p25": 951
+  },
+  "2023Q3": {
+   "present": true,
+   "valid_pixel_fraction": 0.8052383808095952,
+   "cells_ge_0p25": 874
+  },
+  "2023Q4": {
+   "present": true,
+   "valid_pixel_fraction": 0.9989235382308845,
+   "cells_ge_0p25": 960
+  },
+  "2024Q1": {
+   "present": true,
+   "valid_pixel_fraction": 0.7322628685657171,
+   "cells_ge_0p25": 836
+  },
+  "2024Q2": {
+   "present": true,
+   "valid_pixel_fraction": 0.9979265367316342,
+   "cells_ge_0p25": 960
+  },
+  "2024Q3": {
+   "present": true,
+   "valid_pixel_fraction": 0.9898650674662669,
+   "cells_ge_0p25": 960
+  },
+  "2024Q4": {
+   "present": true,
+   "valid_pixel_fraction": 0.9962543728135932,
+   "cells_ge_0p25": 960
+  }
+ },
+ "note_zh": "回退是逐格发生的，不是逐年：同一目标年可以一部分格用 {Y-1}Q4、另一部分格回退到 {Y-1}Q3。因此『触发回退的年份』指该年至少有一个格回退。2019 年没有 2018 年的合成（不在冻结的 24 季窗口内），故其参照不可用、不可评分，与协议中『I0 的年份为 T_pair_yoy 可达者』一致。"
+}

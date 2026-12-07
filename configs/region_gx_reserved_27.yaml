@@ -1,0 +1,30 @@
+# 表征消融 - 目标区 gx_reserved_27（候选点 #27）
+# 中心 (109.783100, 25.713490)，20 km 见方，10 m
+# 协议：ABLATION_TRANSFER_20261206 v1.5，seal d8b75018…
+# 季度：2019Q1–2024Q4 全 24 季（不是处女区那套 Q3/Q4 14 季）
+# 合成契约：max_scenes_per_quarter = 4，不得放宽
+_base_: dataset_pilot.yaml
+pilot_aoi:
+  name: gx_reserved_27
+  center_lon: 109.78310
+  center_lat: 25.71349
+  size_m: 20000.0
+  crs_epsg: null
+  resolution_m: 10.0
+dataset:
+  # dataset_pilot.yaml 写的是 stride 4（5 个窗口）。本项目里每一个已建成的开发区 patch 集
+  # （gx_northeast_mosaic / gx_south_coastal_plantation / gx_southwest_mountain / liuwd_20km
+  # / multi）实测都是 stride 2（9 个窗口）。TemporalMAE 臂要与这些基线相比，窗口网格必须一致，
+  # 否则 Arm C 的差异里混进了窗口密度。协议未固定该参数（frozen JSON 只固定 quarters 与
+  # max_scenes_per_quarter），故此处取与开发区一致的 2，并记入 DEVIATIONS.md 的 N2。
+  # 注意：主读出 T_pair_yoy 不使用滑窗，因此该取值不影响主结论。
+  window_stride: 2
+time_range:
+  start: '2019-01-01'
+  end: '2024-12-31'
+  compositing_period: quarter
+paths:
+  raw_dir: ablation_27/gx_reserved_27/raw
+  composite_dir: ablation_27/gx_reserved_27/composites
+  patch_dir: ablation_27/gx_reserved_27/patches
+  artifact_dir: ablation_27/gx_reserved_27/artifacts

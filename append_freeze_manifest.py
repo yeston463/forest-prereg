@@ -83,12 +83,16 @@ def verify() -> int:
 
     retired = [r["seq"] for r in recs if r["status"] == "RETIRED"]
     superseded = [r["seq"] for r in seals if r["seq"] != seal["seq"]]
-    pending = [r["artifact"] for r in recs if r["status"] == "PENDING"]
+    # A PENDING record stays in the ledger for ever (the ledger is append-only), so "pending"
+    # must mean "has a PENDING record and no later RESOLVED one", not "has a PENDING record".
+    resolved = {r["artifact"] for r in recs if r["status"] == "RESOLVED"}
+    pending = [r["artifact"] for r in recs
+               if r["status"] == "PENDING" and r["artifact"] not in resolved]
     if superseded:
         print(f"superseded seals: {superseded}")
     if retired:
         print(f"retired: {retired}")
-    print(f"pending  {pending if pending else 'none'}")
+    print(f"pending  {sorted(set(pending)) if pending else 'none'}")
     return 0 if ok else 1
 
 
