@@ -119,19 +119,35 @@ def guard_attempts() -> list[dict]:
 
 
 # --------------------------------------------------------------------------- frozen inputs
+def governing_lock() -> Path:
+    """Resolve the governing protocol from the latest SEALED manifest record.
+
+    v1.5's change_control requires a NEW file after the first build, so a hardcoded
+    ABLATION_CRITERIA_LOCKED.json would silently consult a superseded protocol.
+    """
+    seals = [json.loads(l) for l in MANIFEST.read_text(encoding="utf-8").splitlines()
+             if l.strip() and json.loads(l).get("status") == "SEALED"]
+    if not seals:
+        raise SystemExit("REFUSED: no SEALED protocol record")
+    seal = max(seals, key=lambda r: r["seq"])
+    return REP / seal["path"]
+
+
 def check_freeze() -> dict:
     sys.path.insert(0, str(REP))
     from append_freeze_manifest import verify as verify_manifest  # type: ignore
     rc = verify_manifest()
     if rc != 0:
         raise SystemExit("REFUSED: freeze manifest verification failed")
-    lock = json.loads(LOCK.read_text(encoding="utf-8"))
+    lock_path = governing_lock()
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
     if lock["status"] != "LOCKED":
         raise SystemExit("REFUSED: frozen protocol is not in LOCKED state")
     if lock["reserved_site"]["name"] != REGION:
         raise SystemExit(f"REFUSED: protocol names {lock['reserved_site']['name']}, not {REGION}")
-    return {"lock_schema": lock["schema"],
-            "lock_sha256": hashlib.sha256(LOCK.read_bytes()).hexdigest(),
+    return {"lock_file": lock_path.name,
+            "lock_schema": lock["schema"],
+            "lock_sha256": hashlib.sha256(lock_path.read_bytes()).hexdigest(),
             "scoring_hold": lock["scoring_hold"]["rule"]}
 
 

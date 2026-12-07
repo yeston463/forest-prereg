@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-07T01:54:36Z",
+ "utc": "2026-12-07T02:06:39Z",
  "region": "gx_reserved_27",
  "n_rasters": 73,
  "total_bytes": 1406377840,
@@ -476,6 +476,18 @@
    {
     "pid": 29884,
     "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 28280,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 34064,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 36480,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
    }
   ]
  },
@@ -498,7 +510,7 @@
   },
   "q4_fallback_diagnostic": {
    "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\Q4_FALLBACK_DIAGNOSTIC_27.json",
-   "sha256": "fd7d3db1d486978995510182c708e2b7fa956710ebecfb81cf95f7d222cae3c9"
+   "sha256": "4b319da7ed05b3ce43f66e8e57077a32c8129d36957bbf26ab9830646bb20f53"
   },
   "input_provenance": {
    "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\INPUT_PROVENANCE_27.json",
@@ -506,7 +518,7 @@
   },
   "deviations": {
    "path": "data\\reports_v2\\ablation_freeze_20261206\\DEVIATIONS.md",
-   "sha256": "d1fdd1275166699fb093cb2d23a903061ba4a19f715db3da9b54256df62fd651"
+   "sha256": "92335cf6cb7d9def0fca8060bad7f2771c4649ef11b3c2594f53d47924a8fab2"
   },
   "preflight": {
    "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\PREFLIGHT_27.json",

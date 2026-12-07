@@ -59,12 +59,18 @@ def verify() -> int:
         print("FAIL: no SEALED record")
         return 1
     seal = max(seals, key=lambda r: r["seq"])
-    got = sha256_of(LOCK)
+    # The governing protocol is a NEW FILE after the first build (v1.5 change_control), so its
+    # path comes from the SEALED record itself rather than a hardcoded v1.5 filename.
+    lock_path = HERE / seal.get("path", LOCK.name)
+    if not lock_path.exists():
+        print(f"FAIL: sealed protocol file missing: {lock_path}")
+        return 1
+    got = sha256_of(lock_path)
     if got != seal["sha256"]:
         print(f"FAIL: frozen file changed\n  on disk {got}\n  sealed  {seal['sha256']} (seq {seal['seq']})")
         ok = False
     else:
-        print(f"seal OK  seq={seal['seq']}  {got}")
+        print(f"seal OK  seq={seal['seq']}  {got}  file={lock_path.name}")
 
     chained = [(i, r) for i, r in enumerate(recs) if r.get("prev_sha256")]
     if not chained:
