@@ -1,0 +1,55 @@
+{
+  "snapshot_dir": "C:/Users/赵航/Desktop/forest/data/reports_v2/ablation_freeze_20261206/zenodo_bundle_v1.8_preanchor",
+  "zip_path": "C:/Users/赵航/Desktop/forest/data/reports_v2/ablation_freeze_20261206/ablation_prereg_v1.8_zenodo.zip",
+  "zip_sha256": "3946fe43674442cff9e08ad43039f71771b22f7b0fc519c95b4af7134dfcdd6e",
+  "zip_bytes": 422869,
+  "protocol_sha256": "c55f4537c93dc8b1ffe8bbb20e0162a1874789308cc926c03fc070b4ec86b8fd",
+  "manifest_seq_at_snapshot": 43,
+  "created_utc": "2026-12-07T04:06:22Z",
+  "file_count": 51,
+  "deposition": {
+    "id": 24914584,
+    "prereserved_doi": "10.5281/zenodo.24914584",
+    "bucket_url": "https://zenodo.org/api/files/a8595989-9fa0-47bd-9c65-15208189d8e7",
+    "publish_url": "https://zenodo.org/api/deposit/depositions/24914584/actions/publish",
+    "created": "2026-12-07T04:07:27.315799+00:00",
+    "create_http_date": "Mon, 07 Dec 2026 04:07:27 GMT"
+  },
+  "upload": {
+    "filename": "ablation_prereg_v1.8_zenodo.zip",
+    "bytes": 422869,
+    "checksum": "md5:5c03560f764e2273c59feb4dc743880c",
+    "local_md5": "5c03560f764e2273c59feb4dc743880c",
+    "md5_match": true,
+    "created": "2026-12-07T04:07:34.558900+00:00",
+    "http_date": "Mon, 07 Dec 2026 04:07:34 GMT"
+  },
+  "publication": {
+    "status": 202,
+    "http_date": "Mon, 07 Dec 2026 04:07:37 GMT",
+    "state": "done",
+    "submitted": true,
+    "record_id": 24914584,
+    "doi": "10.5281/zenodo.24914584",
+    "doi_url": "https://doi.org/10.5281/zenodo.24914584",
+    "created": "2026-12-07T04:07:37.186115+00:00",
+    "modified": "2026-12-07T04:07:37.366512+00:00"
+  },
+  "public_record": {
+    "status": 200,
+    "http_date": "Mon, 07 Dec 2026 04:07:39 GMT",
+    "created": "2026-12-07T04:07:37.186115+00:00",
+    "doi": "10.5281/zenodo.24914584",
+    "record_url": "https://zenodo.org/records/24914584",
+    "files": [
+      {
+        "key": "ablation_prereg_v1.8_zenodo.zip",
+        "size": 422869,
+        "checksum": "md5:5c03560f764e2273c59feb4dc743880c"
+      }
+    ],
+    "downloaded_sha256": "3946fe43674442cff9e08ad43039f71771b22f7b0fc519c95b4af7134dfcdd6e",
+    "sha256_match": true
+  },
+  "completed_utc": "2026-12-07T04:06:58Z"
+}

@@ -1,0 +1,23 @@
+{
+  "upload_type": "dataset",
+  "publication_date": "2026-12-07",
+  "title": "Frozen preregistration and evidence bundle: representation ablation for sub-canopy forest loss detection, protocol v1.8",
+  "creators": [
+    {
+      "name": "Zhao, Hang"
+    }
+  ],
+  "description": "Protocol v1.8 changes the external time-anchor authority from OSF DOI to Zenodo DOI. All statistical criteria are unchanged. Governing file: ABLATION_CRITERIA_LOCKED_v1.8.json, SHA-256 c55f4537c93dc8b1ffe8bbb20e0162a1874789308cc926c03fc070b4ec86b8fd. Supersedes Zenodo record 10.5281/zenodo.24913390, which anchors v1.7 only. Manifest snapshot ends at seq 43. At snapshot labels_read=NONE and scoring=NOT_PERFORMED; fallback count not run. Bundle ZIP SHA-256: 3946fe43674442cff9e08ad43039f71771b22f7b0fc519c95b4af7134dfcdd6e. Contains protocols, manifest, deviations, attestations, build metadata, support mask, configs, and reproducibility/count-gate scripts. No raw imagery, lossyear raster, model weights, credentials, score outputs, or per-cell/per-subblock label details.",
+  "access_right": "open",
+  "license": "cc-by",
+  "keywords": [
+    "preregistration",
+    "ablation",
+    "sub-canopy forest loss",
+    "Guangxi",
+    "protocol v1.8",
+    "Zenodo anchor"
+  ],
+  "notes": "v1.8 external-anchor revision. Deposited manifest predates this DOI; the EXTERNAL_ANCHOR record is appended after publication.",
+  "prereserve_doi": true
+}
