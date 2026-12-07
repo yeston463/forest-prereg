@@ -1,0 +1,35 @@
+# 表征消融 - 回退候选 gx_reserved_20（候选点 #20）
+#
+# **STANDBY — 不得建图。** 仅在 #27 的 label_count 未通过（两个计数任一 < 150）时启用。
+# 冻结依据：ABLATION_CRITERIA_LOCKED/v1.5，fallback_rule.action_if_below_floor:
+#   "按 ordering_frozen 顺延到下一个候选点（#20），在 #20 上重做同一套建图与两个计数；
+#    不回头改 #27 的建图参数、不改门、不改阈值。"
+# ordering_frozen = [27, 20, 21, 3, 25, 16]；#27 与 #20 距离为 148.2 / 128.1 km。
+#
+# 候选登记（data/reports/region_candidates.json 的第 20 项）：
+#   lon=109.78310  lat=23.73721  tree_fraction=0.807  hansen_loss_total=37,381
+# 注意：#27 的 Hansen 总量是 13,645（未消耗候选中最小），#20 是 37,381。
+# 若真的回退，文中必须如实写明 #27 的标签总量已被读过，#20 不是"从未碰过的点"
+# （见冻结 label_count_gate.fallback_disclosure）。
+#
+# 与 #27 完全相同的合约：24 季、max_scenes_per_quarter=4、65% 云量上限不放宽、
+# window_stride=2（见 DEVIATIONS N2）、tls_verify=false + 资产 ETag 补偿。
+_base_: dataset_pilot.yaml
+pilot_aoi:
+  name: gx_reserved_20
+  center_lon: 109.78310
+  center_lat: 23.73721
+  size_m: 20000.0
+  crs_epsg: null
+  resolution_m: 10.0
+dataset:
+  window_stride: 2
+time_range:
+  start: '2019-01-01'
+  end: '2024-12-31'
+  compositing_period: quarter
+paths:
+  raw_dir: ablation_20/gx_reserved_20/raw
+  composite_dir: ablation_20/gx_reserved_20/composites
+  patch_dir: ablation_20/gx_reserved_20/patches
+  artifact_dir: ablation_20/gx_reserved_20/artifacts
