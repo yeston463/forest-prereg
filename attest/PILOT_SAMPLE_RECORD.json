@@ -1,0 +1,24 @@
+{
+  "schema": "abl26_pilot_sample_list_v1",
+  "created_utc": "2026-12-07T10:51:30Z",
+  "seed": 20261207,
+  "n_total": 40,
+  "per_stratum_per_frame": 5,
+  "excluded_formal_uids": 780,
+  "purpose": "manual-rule pilot; excluded from all formal estimation; the readers manual is revised from this pilot and frozen before the formal package is distributed",
+  "draws": {
+    "frame_A_confirmatory|A_alarm_pos|gx_virgin_22": 1,
+    "frame_A_confirmatory|A_alarm_pos|gx_virgin_23": 4,
+    "frame_A_confirmatory|B_alarm_neg|gx_virgin_22": 3,
+    "frame_A_confirmatory|B_alarm_neg|gx_virgin_23": 2,
+    "frame_A_confirmatory|C_noalarm_pos|gx_virgin_22": 1,
+    "frame_A_confirmatory|C_noalarm_pos|gx_virgin_23": 4,
+    "frame_A_confirmatory|D_noalarm_neg|gx_virgin_22": 3,
+    "frame_A_confirmatory|D_noalarm_neg|gx_virgin_23": 2,
+    "frame_27|A_alarm_pos|gx_reserved_27": 5,
+    "frame_27|B_alarm_neg|gx_reserved_27": 5,
+    "frame_27|C_noalarm_pos|gx_reserved_27": 5,
+    "frame_27|D_noalarm_neg|gx_reserved_27": 5
+  },
+  "pilot_list_sha256": "57efa13307bd40bc85bb93081f238427c5fc345c3d6232666035e598966ef4a9"
+}

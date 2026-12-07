@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-07T10:52:24Z",
+  "n_groups": 40,
+  "n_images": 112,
+  "missing_third_period": 8,
+  "missing_note": "composites end at 2024Q4; year-2024 samples have no {Y+1}Q4 = 2025Q4",
+  "package_dir": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\manual_interpretation\\pilot_package_20261207",
+  "package_zip": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\manual_interpretation\\pilot_package_20261207.zip",
+  "package_zip_sha256": "5721a5afc6977fae9263af11a933d052f81b5ca3d6e3a382962d789d771d06fc",
+  "blind_index_sha256": "1a2f63f6132e2c19b5f2c5dd085bae749f815580fdfbaf1bafcdfcf4ae138655",
+  "mapping_key_path": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\blind_key\\PILOT_MAPPING_KEY.json",
+  "mapping_key_sha256": "cecc63882074f8cd62b0fd587e6e2c72a1c10f1d997d5d7ede8f8978b6fb5af2",
+  "no_sidecar_check": [
+    "BLIND_INDEX.csv",
+    "images",
+    "回收表模板.csv"
+  ],
+  "ai_interpretation_used": false
+}

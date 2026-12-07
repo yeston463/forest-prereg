@@ -1,0 +1,33 @@
+{
+  "scope": "gx_reserved_27 only (frame_27); virgin frames have no pre-fix counterpart",
+  "eligible_rows": 263924,
+  "finite_both": 263877,
+  "alarm_post": 7487,
+  "alarm_pre": 8739,
+  "alarm_both": 6712,
+  "post_only": 775,
+  "pre_only": 2027,
+  "flips": 2802,
+  "flip_rate_of_eligible": 0.01061669,
+  "jaccard": 0.705487,
+  "strata_totals_postfix": {
+    "A_alarm_pos": 1738,
+    "B_alarm_neg": 5753,
+    "C_noalarm_pos": 705,
+    "D_noalarm_neg": 255728
+  },
+  "strata_totals_prefix": {
+    "A_alarm_pos": 1753,
+    "B_alarm_neg": 6986,
+    "C_noalarm_pos": 690,
+    "D_noalarm_neg": 254495
+  },
+  "threshold": 0.08059430271387094,
+  "fidelity_check": {
+    "support_rows": 4460,
+    "support_identical": true,
+    "score_max_abs_diff": 0.0,
+    "score_bitwise_equal": true
+  },
+  "note": "diagnostic only: deliberately defective expand() injected to quantify the pre-correction 80 m alarm set; the frame of record remains post-fix"
+}
