@@ -1,0 +1,5 @@
+seal OK  seq=31  c1ed0aa0390ffb8ad527ee4fd0390f3577cc71f2deff1553c55b39dc0b6580da  file=ABLATION_CRITERIA_LOCKED_v1.6.json
+chain OK  27 chained records, head=35
+superseded seals: [1, 4, 6, 7, 9, 11]
+retired: [8]
+pending  ['operator_S_weights', 'sample_list']
