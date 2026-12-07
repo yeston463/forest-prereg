@@ -1,0 +1,6 @@
+# v1.9 atlas-v2 verify (seq 91)  utc=20261207T144809Z
+seal OK  seq=64  9dbd1d7221d1d21e7832d2c4f953ab497661c7ff1efb89a6d159811ef0ff4691  file=ABLATION_CRITERIA_LOCKED_v1.9.json
+chain OK  83 chained records, head=91
+superseded seals: [1, 4, 6, 7, 9, 11, 31, 36, 43]
+retired: [8]
+pending  none

@@ -1,19 +1,16 @@
 {
-  "created_utc": "2026-12-07T10:52:24Z",
+  "created_utc": "2026-12-07T11:54:11Z",
+  "design": "v2 sheet: TC context 5x5 + SWIR false colour + in-year + Wayback pre/post, red frame on target subblock, no NBR/dNBR panel by construction",
   "n_groups": 40,
-  "n_images": 112,
-  "missing_third_period": 8,
-  "missing_note": "composites end at 2024Q4; year-2024 samples have no {Y+1}Q4 = 2025Q4",
-  "package_dir": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\manual_interpretation\\pilot_package_20261207",
+  "n_sheets": 40,
+  "no_p3_groups": 8,
+  "inyear_none_groups": 1,
+  "wayback_unavailable_groups": 0,
   "package_zip": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\manual_interpretation\\pilot_package_20261207.zip",
-  "package_zip_sha256": "5721a5afc6977fae9263af11a933d052f81b5ca3d6e3a382962d789d771d06fc",
-  "blind_index_sha256": "1a2f63f6132e2c19b5f2c5dd085bae749f815580fdfbaf1bafcdfcf4ae138655",
+  "package_zip_sha256": "2c89b1f34f1f5702e126e001c5222e2aed90f5f3c287dd503d441a4282e36824",
+  "blind_index_sha256": "6ab8e7b61538ba0a5cefd78baaa069415353e6ca7e80cb941bd1794aa3d07ee6",
   "mapping_key_path": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\blind_key\\PILOT_MAPPING_KEY.json",
-  "mapping_key_sha256": "cecc63882074f8cd62b0fd587e6e2c72a1c10f1d997d5d7ede8f8978b6fb5af2",
-  "no_sidecar_check": [
-    "BLIND_INDEX.csv",
-    "images",
-    "回收表模板.csv"
-  ],
+  "mapping_key_sha256": "d6078820c4d4e36f5677c78ddef1d79047a828090a19d85762b159fb3b76d676",
+  "basemap_source": "Esri Wayback World Imagery WMTS, release dates recorded per sample; release date is the service version date, not the per-pixel capture date",
   "ai_interpretation_used": false
 }

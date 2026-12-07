@@ -1,8 +1,15 @@
 {
   "checked_utc": "2026-12-07T10:33:30Z",
-  "png_files_scanned": 2184,
+  "png_files_scanned": 780,
   "png_chunk_layouts": {
-    "(3, ('IDAT', 'IEND', 'IHDR'))": 2184
+    "(6, ('IDAT', 'IEND', 'IHDR'))": 198,
+    "(4, ('IDAT', 'IEND', 'IHDR'))": 21,
+    "(7, ('IDAT', 'IEND', 'IHDR'))": 212,
+    "(8, ('IDAT', 'IEND', 'IHDR'))": 180,
+    "(9, ('IDAT', 'IEND', 'IHDR'))": 77,
+    "(5, ('IDAT', 'IEND', 'IHDR'))": 89,
+    "(10, ('IDAT', 'IEND', 'IHDR'))": 2,
+    "(3, ('IDAT', 'IEND', 'IHDR'))": 1
   },
   "png_text_or_exif_chunks": 0,
   "png_raw_path_or_coord_strings": 0,
