@@ -1,0 +1,60 @@
+{
+  "snapshot_dir": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\zenodo_bundle_v1.9_preanchor",
+  "zip_path": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\ablation_prereg_v1.9_zenodo.zip",
+  "zip_sha256": "a734994d2bce326881137791714828057b2bc04400b3ae02621fc441a8a61db5",
+  "zip_bytes": 469806,
+  "bundle_contents_sha256": "3a9ff646ba4233f0a43be2c3b6f36605805dbe9d2edb941dd29872db6a904bf5",
+  "protocol_sha256": "9dbd1d7221d1d21e7832d2c4f953ab497661c7ff1efb89a6d159811ef0ff4691",
+  "manifest_seq_at_snapshot": 66,
+  "manifest_sha256_at_snapshot": "9f671e275b5800be0b4755b29c507fc761f6e9ff8aaf2f4ac35499f1c573efa5",
+  "file_count": 59,
+  "created_utc": "2026-12-07T10:07:10Z",
+  "stages": {
+    "create": {
+      "status": 201,
+      "utc": "2026-12-07T10:07:11Z"
+    },
+    "upload": {
+      "status": 201,
+      "utc": "2026-12-07T10:07:40Z",
+      "expected_md5": "md5:fd05addee6ee105995c90e5b9759edc5",
+      "returned": "md5:fd05addee6ee105995c90e5b9759edc5",
+      "md5_match": true
+    },
+    "publish": {
+      "status": 202,
+      "utc": "2026-12-07T10:07:56Z"
+    }
+  },
+  "deposition": {
+    "id": 24926471,
+    "prereserved_doi": "10.5281/zenodo.24926471",
+    "bucket_url": "https://zenodo.org/api/files/ad548f52-70b8-47ca-8bb1-7890aead6b89",
+    "publish_url": "https://zenodo.org/api/deposit/depositions/24926471/actions/publish",
+    "self_url": "https://zenodo.org/api/deposit/depositions/24926471",
+    "created": "2026-12-07T10:07:55.294559+00:00",
+    "state": "done",
+    "submitted": true,
+    "doi": "10.5281/zenodo.24926471",
+    "record_url": "https://zenodo.org/record/24926471",
+    "record_id": 24926471,
+    "published": "2026-12-07T10:08:39.461436+00:00"
+  },
+  "public_record": {
+    "status": 200,
+    "utc": "2026-12-07T10:08:00Z",
+    "doi": "10.5281/zenodo.24926471",
+    "record_url": null,
+    "metadata_doi": "10.5281/zenodo.24926471",
+    "files": [
+      {
+        "key": "ablation_prereg_v1.9_zenodo.zip",
+        "size": 469806,
+        "checksum": "md5:fd05addee6ee105995c90e5b9759edc5"
+      }
+    ],
+    "downloaded_sha256": "a734994d2bce326881137791714828057b2bc04400b3ae02621fc441a8a61db5",
+    "sha256_match": true
+  },
+  "completed_utc": "2026-12-07T10:08:00Z"
+}

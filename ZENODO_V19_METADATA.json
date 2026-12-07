@@ -1,0 +1,25 @@
+{
+  "upload_type": "dataset",
+  "publication_date": "2026-12-07",
+  "title": "Frozen preregistration and evidence bundle: manual-interpretation sampling frame for the 80 m sub-canopy forest-loss product, protocol v1.9",
+  "creators": [
+    {
+      "name": "Zhao, Hang"
+    }
+  ],
+  "description": "Protocol v1.9 changes one thing only: the manual-interpretation sampling frame. It replaces the v1.8 'region x score-quintile' 10-cell frame with a 2x2 frame on the 80 m subblock-year unit, F3 alarm (s_F3_sub >= 0.08059430271387094, the frozen source-domain 5th percentile, shared by all regions) x Hansen label (subblock loss_share >= 0.20 positive, == 0.0 negative, (0, 0.20) excluded). Per frame the quotas are 80 / 80 / 80 / 150 over A_alarm_pos / B_alarm_neg / C_noalarm_pos / D_noalarm_neg (390 per frame), with two frames reported separately and never pooled: frame_A_confirmatory (gx_virgin_22 + gx_virgin_23, 390) and frame_27 (gx_reserved_27, 390), 780 samples in total, seed 20261206, without replacement within a stratum, region as an additional stratifier inside frame A allocated by largest remainder with at least one per non-empty region. The frame is built on the 80 m native product's own eligibility gates (finite s_F3_sub, valid_px >= 16, canopy_px_sub >= 32 i.e. subblock canopy_share >= 0.50, and the (0, 0.20) band excluded). Statistical criteria (gate, eta, Holm, L0 operating point, label thresholds, fallback rule) are byte-identical to v1.8. Governing file: ABLATION_CRITERIA_LOCKED_v1.9.json, SHA-256 9dbd1d7221d1d21e7832d2c4f953ab497661c7ff1efb89a6d159811ef0ff4691. Supersedes Zenodo record 10.5281/zenodo.24914584, which anchors v1.8 only. Manifest snapshot ends at seq 66 (manifest SHA-256 9f671e275b5800be0b4755b29c507fc761f6e9ff8aaf2f4ac35499f1c573efa5). DERIVATION STATE AT SNAPSHOT: for gx_reserved_27 the Hansen labels have been read and all seven ablation arms have been scored (published after the v1.8 anchor); no manual-interpretation image had been exported to, or shown to, any reader when this bundle was sealed. The purpose of this anchor is exactly that: the sampling frame, the stratum totals and the sample-list hash are fixed before any reader sees an image. CONTENTS: protocol lineage v1.5-v1.9 with SHA-256 sidecars, the chained freeze manifest, the deviations log (D1-D8), pre-anchor attestations, build metadata, the frozen support mask, region configs, the reproducibility and count-gate scripts, and one aggregate implementation-difference table (D8: pre-correction vs defect-corrected F3 feature build, 7 rows of aggregate metrics on the 4,460 cell-year / 247-positive main support). EXCLUDED BY CONSTRUCTION: no satellite imagery, no lossyear raster, no token caches, no per-cell or per-subblock label rows, no model-arm score tables, no manual-interpretation image gallery, and no sample list (its SHA-256 is appended to the manifest after this deposit and before any export). Bundle ZIP SHA-256: a734994d2bce326881137791714828057b2bc04400b3ae02621fc441a8a61db5 (469,806 bytes, 59 files).",
+  "access_right": "open",
+  "license": "cc-by",
+  "keywords": [
+    "preregistration",
+    "ablation",
+    "manual interpretation",
+    "sampling frame",
+    "sub-canopy forest loss",
+    "Guangxi",
+    "protocol v1.9",
+    "Zenodo anchor"
+  ],
+  "notes": "v1.9 manual-interpretation revision. The deposited manifest predates this DOI; the EXTERNAL_ANCHOR record is appended after publication, followed by the private-repository push. Bundle ZIP SHA-256: a734994d2bce326881137791714828057b2bc04400b3ae02621fc441a8a61db5 (469,806 bytes, 59 files); BUNDLE_CONTENTS.sha256 covers every file inside the zip and has its own SHA-256 3a9ff646ba4233f0a43be2c3b6f36605805dbe9d2edb941dd29872db6a904bf5. This metadata file and ZENODO_V19_UPLOAD_STATE.json are kept outside the zip because both quote the zip's own digest.",
+  "prereserve_doi": true
+}

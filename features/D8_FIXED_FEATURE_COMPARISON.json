@@ -1,0 +1,94 @@
+{
+  "schema": "abl26_d8_fixed_feature_comparison_v1",
+  "created_utc": "2026-12-07T09:58:14Z",
+  "protocol": "ABLATION_CRITERIA_LOCKED_v1.9.json",
+  "protocol_sha256": "9dbd1d7221d1d21e7832d2c4f953ab497661c7ff1efb89a6d159811ef0ff4691",
+  "difference": "only expand(): np.repeat(arr, PATCH*PATCH).reshape(h,w) -> two-axis repeat (np.kron equivalent)",
+  "support": {
+    "rows": 4460,
+    "positives": 247,
+    "negatives": 4213,
+    "main_support_identical": true,
+    "labels_identical": true
+  },
+  "cell_metrics": {
+    "pre_correction": {
+      "n": 4460,
+      "positives": 247,
+      "negatives": 4213,
+      "finite_scores": 4460,
+      "auroc": 0.9128290975205912,
+      "recall_at_5pct_fpr": 0.6882591093117408,
+      "r_at_5_threshold": 0.20190595835447311,
+      "L0_threshold": 0.263860822468996,
+      "L0_fpr": 0.015903156895323997,
+      "L0_recall": 0.5222672064777328,
+      "L0_precision": 0.6581632653061225,
+      "confusion": {
+        "tp": 129,
+        "fp": 67,
+        "fn": 118,
+        "tn": 4146
+      }
+    },
+    "corrected": {
+      "n": 4460,
+      "positives": 247,
+      "negatives": 4213,
+      "finite_scores": 4460,
+      "auroc": 0.9156755021809302,
+      "recall_at_5pct_fpr": 0.7044534412955465,
+      "r_at_5_threshold": 0.19696417301893235,
+      "L0_threshold": 0.263860822468996,
+      "L0_fpr": 0.013529551388559222,
+      "L0_recall": 0.5141700404858299,
+      "L0_precision": 0.6902173913043478,
+      "confusion": {
+        "tp": 127,
+        "fp": 57,
+        "fn": 120,
+        "tn": 4156
+      }
+    }
+  },
+  "delta": {
+    "auroc": 0.0028464046603390303,
+    "recall_at_5pct_fpr": 0.01619433198380571,
+    "L0_fpr": -0.002373605506764775,
+    "L0_recall": -0.00809716599190291,
+    "L0_precision": 0.032054125998225325
+  },
+  "score_shift": {
+    "cells_with_changed_score": 4460,
+    "cells_compared": 4460,
+    "max_abs_diff": 0.14897821843624115,
+    "median_abs_diff": 0.008549374993890524,
+    "threshold_crossings_at_L0": 28
+  },
+  "subblock_tables": {
+    "rows": 307520,
+    "labels_identical": true,
+    "canopy_px_identical": true,
+    "corrected_rows_with_finite_s_F3_sub": 284851,
+    "note": "the pre-correction subblock table carries no per-subblock F3 column, so a sub-level F3 delta cannot be tabulated; only the label and count fields are comparable, and they are identical"
+  },
+  "files": {
+    "pre_correction_cell": {
+      "path": "features/gx_reserved_27_cell_features.parquet",
+      "sha256": "88102917e6b69452f89a651e9be5993548230cfd3e59324d8cfc23e0b796f36c"
+    },
+    "corrected_cell": {
+      "path": "features/gx_reserved_27_cell_features_fixed.parquet",
+      "sha256": "6d22e73d9d52c4b79f5bf62279614bc7ef498181cec129df3482cb3bcda9dba2"
+    },
+    "pre_correction_sub": {
+      "path": "features/gx_reserved_27_sub_labels.parquet",
+      "sha256": "f4d279f73b83037a3ca19a98d673d76ad3f709b6ef1dda7a073987ec616da1eb"
+    },
+    "corrected_sub": {
+      "path": "features/gx_reserved_27_sub_labels_fixed.parquet",
+      "sha256": "510529632460e07a147a9f02ef098322a38016d61b8403c1ceb982eafc83f799"
+    }
+  },
+  "reading": "main support is computed from the frozen support_mask and is byte-identical between the two builds (4460 cell-years / 247 positives); the only cell that moves is score_dNBR_F3, because the F3 plane is D - expand(block_median).  The corrected build is the one the protocol of record binds (4e2acef2...)."
+}

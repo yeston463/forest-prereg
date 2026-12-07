@@ -1,0 +1,28 @@
+{
+  "schema": "abl26_target_features_v1",
+  "created_utc": "2026-12-07T09:38:56Z",
+  "status": "POST_DIAGNOSTIC_CORRECTION_NOT_CONFIRMATORY",
+  "preflight": {
+    "seal": "9dbd1d7221d1d21e7832d2c4f953ab497661c7ff1efb89a6d159811ef0ff4691",
+    "mask_sha256": "dee0cbb12a5156b14cfb351b472e2d51a3ba423f9988a69acf93b9ba3c51802b",
+    "feature_module": "data/scratch/bitemporal_external_20261206/03_build_features_FIXED.py",
+    "feature_module_sha256": "4e2acef2f51a74fb8c4d6d47dbf5523c5a87b76cf3f19e9e0171267aa423e614"
+  },
+  "region": "gx_reserved_27",
+  "years": [
+    2020,
+    2021,
+    2022,
+    2023,
+    2024
+  ],
+  "f3_code": "data/scratch/bitemporal_external_20261206/03_build_features_FIXED.py ladder()",
+  "supersedes_for_f3": "features/gx_reserved_27_cell_features.parquet (built with the pre-correction expand, sha 9faf96f9...)",
+  "difference": "only expand(): flat repeat -> two-axis repeat (np.kron equivalent)",
+  "canopy_for_labels": "treecover2000 > 30 and < 255",
+  "main_support": "support_mask pass_mask on target Q4, Q4 pair share >= 0.25, ref Q4/Q3 share >= 0.25",
+  "cell_rows": 4805,
+  "sub_rows": 307520,
+  "cell_main_support_rows": 4460,
+  "elapsed_seconds": 19.3
+}

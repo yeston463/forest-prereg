@@ -1,0 +1,1416 @@
+{
+ "schema": "ABLATION_CRITERIA_LOCKED/v1.9",
+ "protocol_id": "ABLATION_TRANSFER_20261206",
+ "title_zh": "表征消融（dNBR-F3 / TemporalMAE / AEF / 池化基线）冻结标准",
+ "status": "LOCKED",
+ "locked_utc": "2026-12-07T09:27:34Z",
+ "locked_local": "2026-12-07T17:27:34+08:00",
+ "sealed_before": [
+  "任何目标区标签读取（lossyear 一次都未读）",
+  "回退计数",
+  "任何臂的拟合与打分",
+  "v1.8 对应 Zenodo deposition 发布（新封条须先登记）",
+  "任何 v1.9 人工判读图集导出"
+ ],
+ "supersedes": {
+  "file": "ABLATION_CRITERIA_LOCKED_v1.8.json",
+  "schema": "ABLATION_CRITERIA_LOCKED/v1.8",
+  "seal_sha256": "c55f4537c93dc8b1ffe8bbb20e0162a1874789308cc926c03fc070b4ec86b8fd",
+  "status": "SUPERSEDED_FOR_MANUAL_INTERPRETATION_ONLY"
+ },
+ "revision_log": [
+  {
+   "id": "ABL-01",
+   "utc": "2026-12-06T13:23:47Z",
+   "change": "首次冻结：纳入 2 项站点决定 + 6 项审计未覆盖的判据缺口",
+   "seal_sha256": "3cc0b88232744fde013db1cdb23d7522e1a6fdb7bc185379b5cb13a3bdb1fe1a",
+   "status": "SUPERSEDED_PRE_BUILD"
+  },
+  {
+   "id": "ABL-02",
+   "utc": "2026-12-06T13:33:00Z",
+   "change": "η 改回召回口径并设为主描述量（η = (R_unpool − R_pool)/(R_F3 − R_pool)，L0 阈值下的召回）；新增预先写死的三档结论映射及其绝对指标门槛；AUC 之比降为附表；回退规则补明正例计数的阈值口径",
+   "why": "AUC 对低虚警端不敏感，而全文主张正是低虚警端行为；用 AUC 之比描述『恢复了多少』会系统性掩盖瓶颈。判定门用绝对指标与三档映射并存，二者不互替。",
+   "compliance": "发生在任何构建、任何标签读取之前；构建记录不存在，可核验",
+   "seal_sha256": "db3b7b00ffde5ddfc385efcd2dca92991f119b0165e388b5a27b74902fa3ec00",
+   "status": "SUPERSEDED_PRE_BUILD"
+  },
+  {
+   "id": "ABL-03",
+   "utc": "2026-12-06T13:40:00Z",
+   "change": "T3 补回算子前提（只有有向算子 S 才可落 T3）；三档改为按『表征 x 算子』四格分别判定（I0_U / I0_S / AEF_U / AEF_S），dNBR 只作 η≡1 参照；新增跨算子映射 METRIC_NEEDS_DIRECTIONALITY；分母下限由 0.05 改回 0.15，0.05–0.15 只允许进附表且须 CI 宽度 <= 0.30；S_fit 的拟合/评估隔离写入冻结文件（仅 dev train，评估区与 #27 不参与任何拟合）；池化参照按表征配对（pooled_I0 / pooled_AEF）；Holm m 由 3 改 4",
+   "why": "U 是无符号距离，会把复绿与采伐同等放大；U 下的低 η 只说明度量没有方向，不能归因『表征丢了信号』。把三档挂在 U 上会让最可能的失败模式（度量未定向）被误读成表征容量问题。",
+   "compliance": "仍发生在任何构建、任何标签读取、任何 S 拟合之前；build_record 不存在",
+   "seal_sha256": "c294a7eaf5b09168738a16964d30334003550306ef7bef2b043aa14ff3f9d5b1",
+   "status": "SUPERSEDED_PRE_BUILD"
+  },
+  {
+   "id": "ABL-04",
+   "utc": "2026-12-06T13:41:44Z",
+   "change": "新增 unit_registry（逐量单位与阈值清单）与 known_collision（η 用格-年、回退计数用子块-年，刻意并存）；Holm 改为显式 family 结构（ARM_VS_F3 管『对 F3 显著』，POOLING_CONTRAST 仅在需要时独立 m=4），并写明三档不受 Holm 影响；AEF 两格的三个召回全部在 2020–2024 共同支撑集上重算，I0 用全年份，四格表须带支撑集列；新增分区合并规则（符号一致才合并）与证据等级分组（A 组双处女区 / B 组 post-hoc / #27），禁止跨组合并；tier 绝对门槛逐条标注单位；修正回退计数口径的理由（原写『与 η 同单位』已不成立）",
+   "why": "η 已对 F3 归一化，再对 η 做检验会与 G2 重复计数；单位不逐条标注会让实现自行选择；AEF 与 I0 支撑集不同，并排比较会把支撑差异读成表征差异；post-hoc 与确认性证据合并会把前者洗成后者。",
+   "compliance": "仍发生在任何构建、任何标签读取、任何 S 拟合之前；build_record 不存在",
+   "seal_sha256": "7469c1ea15478849d3192627afc8b9acd1caff026aa2828672a62dbbef34ec13",
+   "status": "SUPERSEDED_PRE_BUILD"
+  },
+  {
+   "id": "ABL-05",
+   "utc": "2026-12-06T13:52:00Z",
+   "change": "回退改为两个计数（子块-年、格-年）各 >= 150 的合取，任一不足即回退，删去『取更紧计数』的表述；G2 明确为双侧检验、family 按证据组分别计算（组内 m = 4，绝不跨组），并加 oracle 措辞规则（R@5 只能称排序上界）；海南从 B 组移出，单列为 applicability_boundary，只报分区值；manifest 自 seq 9 起改为链式哈希（prev_sha256），并要求 Git 私有远端与 OSF 两项外部时间戳",
+   "why": "『更紧』在数据上不成立（损失集中的格会产生多个正例子块，子块计数可能更大）；单侧检验会掩盖 F3 反超的情形；把 post-hoc 与确认区放进同一校正族与不跨组合并的原则冲突；海南属适用边界，并入合并估计会把不适用平均成部分适用；本机哈希无法对抗文件改写。",
+   "compliance": "仍发生在任何构建、任何标签读取、任何 S 拟合之前；build_record 不存在",
+   "seal_sha256": "eea2fbf4f73d33d2c00797af403903192948015e49fd767071ba34caecfd8f39",
+   "status": "SUPERSEDED_PRE_BUILD"
+  },
+  {
+   "id": "ABL-06",
+   "utc": "2026-12-06T14:02:00Z",
+   "change": "新增 label_count_gate（回退计数独立成步：建图+封存之后、任何 scoring 之前；只输出两个计数，禁止分数/空间分布/逐格明细；manifest 记录 who/utc/what_read/哈希/计数）；新增回退披露规则（#27 标签总量已被读取，#20 不得写成从未碰过）；新增 build_scope（7 臂统一输入 + support_mask 先 RESOLVED）；新增 baseline_products（Dynamic World 同源参照、LandTrendr 待建时登记）；新增 scoring_hold（任何 scoring 前须完成 git 推送与 OSF 注册）",
+   "why": "回退判定必须读 lossyear，而建图刻意不落盘标签，两者混在一起会破坏『建图阶段零标签』的守卫语义；#27 在未消耗候选中损失量最小，回退概率不低，披露规则必须事先写死；实验 A 虽不依赖 #27，但其结论同样要挂在预注册之后。",
+   "compliance": "仍发生在任何构建、任何标签读取、任何 S 拟合之前；build_record 不存在",
+   "seal_sha256": "d8b75018f74d5107193bfe357311f3054dce5967a50bf8faf81e28fd3c16066a",
+   "policy_note": "本条为最后一轮修订。此后只允许按 label_count_gate 与 fallback_rule 机械执行、按 PENDING 追加哈希、按 EXTERNAL_ANCHOR 追加锚点记录。",
+   "note": "该哈希在封存后回填；此前为占位符。"
+  },
+  {
+   "id": "ABL-07",
+   "utc": "2026-12-07T02:05:19Z",
+   "change": "一次性修订五项：(1) loss_share 分母由 valid_px 改为 (lossyear & canopy>30)/canopy_px，80 m 子块与 640 m 格两层同时对齐处女区实现；(2) 支撑门 0.50 保留为 #27 与处女区的有意差异，并预先规定用 0.30 重算的敏感性分析；(3) 明确 canopy>=50 只管辖支撑门的sub_canopy_share，canopy>30 管辖 F3 分母、loss_share 与 Q4 配对可用判据；(4) 把 seq25 的回退计数集合并入文件本体；(5) 把 N2（window_stride=2、TemporalMAE 不在7 个判定臂内）并入文件本体。",
+   "why": "处女区 gx_virgin_22/23 的实现用 (lossyear & canopy)/canopy_px（CANOPY_MIN=30），而 v1.5 写的是 损失像元/valid_px；两者正例集合不同，会直接改变回退计数。支撑门同样不一致：处女区格级为 canopy_share>=0.30（canopy>30 / 4096），v1.5 为 sub_canopy_share>=0.50（canopy>=50 / valid_px）加 valid_px>=16。两者都在读标签之前发现，修正在计数之前完成，不涉及任何结果。",
+   "compliance": "建图已完成并封存（73 个栅格，labels_read=NONE、scoring=NOT_PERFORMED），但 lossyear 一次都未读、回退计数未运行、任何臂未拟合、OSF 未提交。按 v1.5 change_control 以新文件发布，原文件只读保留。",
+   "seal_sha256": "c1ed0aa0390ffb8ad527ee4fd0390f3577cc71f2deff1553c55b39dc0b6580da",
+   "status": "ACTIVE",
+   "policy_note": "v1.6 之后直到读标签为止不再改任何规则；只允许机械执行、追加哈希与外部锚点。",
+   "note": "该哈希在 v1.6 封存后回填；此前为占位符。"
+  },
+  {
+   "id": "ABL-08",
+   "utc": "2026-12-07T02:56:31Z",
+   "change": "(1) 敏感性门拆成两个预先写死的版本：S1 完整复现处女区格级门（冠层 >30 & <255、canopy_px/4096 >= 0.30、yoy_evaluable），S2 只把占比 0.50 改为 0.30而冠层定义不变；只有 S1 可称为与处女区同门。(2) 明确规定回退计数只依据主门 0.50，敏感性门计数不参与决定、不得事后选路径。(3) 在本条登记触发原因与证据。",
+   "trigger": "用户逐项比对 v1.6 的敏感性措辞与处女区实现后发现：v1.6 只写『用 0.30 重算』，未同步改冠层定义（主门 >=50 vs 处女区 >30）与分母（valid_px vs 4096），因此按原措辞做出的敏感性并不等于处女区门，却可能在文中被称为同门。",
+   "evidence": [
+    "逐项核对：ABLATION_CRITERIA_LOCKED_v1.6.json（mask_contract / label_definition）对 data/scratch/bitemporal_external_20261206/03_build_features_FIXED.py:42/186/202/303 与 01_freeze_protocol.py:147/196、POST_UNBLIND_OBSERVATIONS.md:61",
+    "核对时 labels_read = NONE；build/BUILD_SEAL.json 记录 scoring=NOT_PERFORMED、lossyear_rasters_in_tree=0",
+    "build/_guard_attempts.jsonl 的 24 条拦截全部为合成探针路径（nonexistent/、anything/、x/、probe/），无一条指向真实 lossyear 路径",
+    "回退计数尚未运行，OSF 尚未提交，任何臂尚未拟合；本次修订不接触任何结果侧信息"
+   ],
+   "why_not_result_driven": "触发来源是代码与协议的逐项一致性核对，不是任何召回、AUROC、η 或正例计数。核对发生在标签读取之前，因此不存在看到结果后调整判据的可能。",
+   "compliance": "按 v1.6 change_control 以新文件发布，v1.6 只读保留且哈希未变；仍属预注册阶段（未读标签、未计数、未拟合、未提交 OSF）。",
+   "seal_sha256": "1a626bbf2bfe01bcfe28501a095a9a12a95ec8b161be04e8bd8a9f02e20b9b2e",
+   "status": "ACTIVE",
+   "policy_note": "v1.7 之后直到读标签为止不再改任何规则；只允许机械执行、追加哈希与外部锚点。",
+   "note": "该哈希在 v1.7 封存后回填；此前为占位符。"
+  },
+  {
+   "id": "ABL-09",
+   "utc": "2026-12-07T04:05:41Z",
+   "change": "外部时间锚点权威从 OSF DOI 改为 Zenodo DOI：count_set.must_run_after、scoring_hold 与 change_control.append_only_manifest.external_anchors 同步更新。统计判据、阈值、计数集合、敏感性版本、回退规则与三档判定均未改变。",
+   "trigger": "用户在 v1.7 的 Zenodo deposition 发布后明确要求『改成zenodo』。v1.7 仍要求 OSF DOI 入链，若直接沿用会构成读标签前的规则变更，因此以新文件 v1.8 发布。",
+   "evidence": [
+    "v1.7 governing seal = 1a626bbf2bfe01bcfe28501a095a9a12a95ec8b161be04e8bd8a9f02e20b9b2e",
+    "Zenodo v1.7 DOI 10.5281/zenodo.24913390 已于 2026-12-07T03:10:02.485365Z 发布，",
+    "发布时 BUILD_SEAL.json 记录 labels_read=NONE、scoring=NOT_PERFORMED、lossyear_rasters_in_tree=0",
+    "回退计数尚未运行；任何臂尚未拟合；sample_list 与 operator_S_weights 仍 PENDING",
+    "v1.8 将另发 Zenodo deposition；旧 DOI 只锚定 v1.7，不用于锚定 v1.8"
+   ],
+   "why_not_result_driven": "触发来源是外部锚点渠道的用户决定，不涉及任何召回、AUROC、η、正例计数或标签空间分布。改变发生在标签读取之前，且 v1.8 必须重新发布并取得自己的 Zenodo DOI 后才能计数。",
+   "compliance": "按 v1.7 change_control 以新文件发布，v1.7 只读保留且哈希未变；预注册条件改为 Zenodo DOI 后仍严格在标签读取前完成。",
+   "seal_sha256": "a39faa060b5a4346f37495ce957fd968dfa351b7b279fc221bb507d906ddbf9d",
+   "status": "ACTIVE",
+   "policy_note": "v1.8 之后直到读标签为止不再改任何规则；只允许机械执行、追加哈希与外部锚点。"
+  },
+  {
+   "id": "ABL-10",
+   "utc": "2026-12-07T09:27:34Z",
+   "change": "人工判读抽样框改为 F3 报警 × Hansen 标签四层；单位为 80 m 子块-年；按证据等级分两个抽样框：A 组（gx_virgin_22 + gx_virgin_23）390 与 #27 390，共 780；A 组内以区域为附加分层变量按层大小比例分配。第一名判读者判全部 780，第二名随机判 30% 用于 κ。F3 报警阈值固定为源域 80 m 阈值 0.08059430271387094，三区共用。",
+   "why": "基础模型臂在本设置下不可识别，用其分数分层无意义；F3 报警 × Hansen 标签可直接估计独立于 Hansen 的精确率。按证据等级分框避免把确认区与 post-hoc/预留区混在一起。",
+   "trigger": "post-scoring diagnostic; statistical criteria unchanged; #27 not reopened for base-model arms"
+  }
+ ],
+ "provenance": {
+  "candidate_register": {
+   "path": "data/reports/region_candidates.json",
+   "n_candidates": 29,
+   "boundary_source": "natural_earth_10m:Guangxi"
+  },
+  "gate_and_ranking_record": {
+   "path": "data/reports_v2/bitemporal_external_20261206/VIRGIN_GX_PREREGISTRATION.md",
+   "content": "8/29 过门；目标函数 = 到已用 4 区中心的最小球面距离最大化（纯几何，不含损失或光谱信息）；排序 22 → 23 → 27 → 20 → 21 → 3 → 25 → 16"
+  },
+  "consumed_reserved_points": {
+   "22": "gx_virgin_22（已用于双处女区确认，DUAL_VIRGIN_CONFIRMED）",
+   "23": "gx_virgin_23（同上）"
+  },
+  "inherited_frozen_objects": {
+   "feature_module_sha256": "4e2acef2f51a74fb8c4d6d47dbf5523c5a87b76cf3f19e9e0171267aa423e614",
+   "feature_module_path": "data/scratch/virgin_gx_dual_confirm_20261206/03_build_features_FIXED.py",
+   "source_threshold_5pct_yoy": 0.2638608225,
+   "source_support_rows": 11934,
+   "source_support_positives": 1616,
+   "bootstrap_seed": 20261206
+  }
+ },
+ "reserved_site": {
+  "decision": "LOCK_RESERVED_POINT_27",
+  "candidate_id": 27,
+  "name": "gx_reserved_27",
+  "center_lon": 109.7831,
+  "center_lat": 25.71349,
+  "box": {
+   "size_m": 20000,
+   "pixel_m": 10,
+   "cells_640m": "31 x 31 (961 名义格)"
+  },
+  "census": {
+   "tree_fraction": 0.945,
+   "local_relief_m": 73.9,
+   "hansen_loss_total_2019_2024": 13645,
+   "min_distance_to_used_region_km": 148.2,
+   "nearest_used_region": "gx_northeast_mosaic"
+  },
+  "selection_rule_zh": "在 8 个过门候选中，按『到已用 4 区中心的最小球面距离』降序取序位；#22、#23 已被双处女区实验消耗，故序位第一的未消耗点即 #27。该序位在 2026-12-06T17:10 的预注册中已固定，早于本次消融的任何拟合与打分。",
+  "why_not_power": {
+   "alternative": "#20（hansen_loss_total 37381，约为 #27 的 2.74 倍）",
+   "rejected_because": "按功效挑点需要先看损失量，而损失量是结果侧信息；在已看过损失量之后再选点，等于用结果选样本，审稿人会把它读成事后选择。几何距离序位是纯几何量，与标签、光谱、模型均无关，且序位在本次工作之前就已落盘。",
+   "admissible_use_of_power": "功效只允许作为『建图后可达性』的兜底触发条件（见 fallback_rule），不允许作为选点理由。"
+  },
+  "ordering_frozen": [
+   27,
+   20,
+   21,
+   3,
+   25,
+   16
+  ],
+  "unopened_state_at_lock": {
+   "s2_pixels_downloaded": false,
+   "composite_on_disk": false,
+   "lossyear_read": false,
+   "in_any_feature_or_hyperparameter_decision": false,
+   "overlaps_any_downloaded_box": false
+  }
+ },
+ "fallback_rule": {
+  "status": "PRE_SPECIFIED_BEFORE_BUILD",
+  "trigger_metric": "positive_counts_after_mapping",
+  "gate_ref": "label_count_gate（独立成步、只出两个计数、须在封存之后与任何 scoring 之前）",
+  "definition_zh": "建图完成后、任何打分之前，用标签栅格统计目标区通过支撑门的行中满足正例定义的两个计数（子块-年、格-年）。该统计只读标签，不读任何特征或分数。",
+  "positive_counts": {
+   "rule": "两个计数都必须 >= 150 才通过；任一不足即触发回退。不用『取更紧的那个』这种说法——两个计数谁大谁小取决于数据，不能先验假定。",
+   "counters": [
+    {
+     "id": "subblock_years",
+     "unit": "80 m 子块-年",
+     "threshold": "子块 loss_share >= 0.20",
+     "floor": 150,
+     "why_present": "R_unpool 的分辨力来自 80 m 子块；子块正例不足时，去池化这一臂没有可用的正例基础，η 的分母与分子都靠不住。"
+    },
+    {
+     "id": "cell_years",
+     "unit": "640 m 格-年",
+     "threshold": "格 loss_share >= 0.02",
+     "floor": 150,
+     "why_present": "η 与三档门槛在格-年上算；格级正例不足时，召回本身方差过大，三档落位不可信。"
+    }
+   ],
+   "logical_form": "PASS = (subblock_years >= 150) AND (cell_years >= 150)",
+   "why_conjunction": "一个损失集中的格会产生多个正例子块，子块-年计数完全可能大于格-年计数；只用一个计数触发无法保证约束到另一个。两个都设下限，约束才是双向的。",
+   "counted_after": "掩膜与支撑门生效之后（valid_px >= 16 且 sub_canopy_share >= 0.50）",
+   "years": "T_pair_yoy 的目标年（每年一行）",
+   "reporting": "两个计数与各自 floor 必须同时出现在 build_record 与结果表脚注里",
+   "count_set_ref": "count_set（本文件，v1.6 新增）",
+   "gate_authority_ref": "count_set.gate_authority（本文件，v1.7 新增）"
+  },
+  "floor": 150,
+  "floor_unit": "cell-year (640 m 格 × T_pair_yoy 目标年)",
+  "action_if_below_floor": "任一下限未达即按 ordering_frozen 顺延到下一个候选点（#20），在 #20 上重做同一套建图与两个计数；不回头改 #27 的建图参数、不改门、不改阈值。",
+  "action_if_20_also_below_floor": "ABORT_SITE_POOL_EXHAUSTED：停止消融，登记为『目标区样本量不足』，不得改用非几何规则临时补点。",
+  "why_150": "150 个正例格年 ≈ 每 640 m 格 1.5 个正例年、约 6 个目标年 × 25 个正例格；低于此数时块自助的块数（约 121 块内可用正例块）会掉到 40 以下，AUROC 的块自助区间宽于 ±0.10，臂间 ±0.05 的差异无法与噪声区分。此下限在冻结时写死，不得在看到结果后调整。",
+  "audit_trail": "触发与否、触发时的计数、以及顺延决定，必须写入 build_record 并附标签统计的 sha256；顺延只允许发生一次。",
+  "power_estimate_note": "普查侧 13645 个 Hansen 损失像元（#27）在双处女区的实测映射率下对应约 400–600 正例格年，距 150 有余量；但该估计不作为免检理由，仍以建图后的实测计数为准。",
+  "no_path_selection_after_results": true
+ },
+ "label_count_gate": {
+  "status": "SEPARATE_GATED_STEP",
+  "position_zh": "必须在 (a) 建图完成、(b) 输入封存并写 BUILD_SEAL、(c) support_mask 的 RESOLVED 记录进 manifest 之后；且在 (d) 任何 scoring 之前。",
+  "why_zh": "建图流程刻意不落盘标签（进程级 lossyear 守卫）。判定回退必须读标签，所以这一步不能混进建图，必须单独成步、单独留痕。",
+  "inputs_read": [
+   "lossyear 栅格（仅计数）",
+   "support_mask 行集",
+   "已冻结的 treecover2000"
+  ],
+  "outputs": {
+   "only": [
+    "subblock_years",
+    "cell_years",
+    "pass_boolean"
+   ],
+   "forbidden": [
+    "任何分数",
+    "任何空间分布或热力图",
+    "任何逐格/逐子块明细",
+    "任何区域级或年份级分解"
+   ],
+   "why_zh": "只输出两个计数，回退发生时才保得住『除了总量没有用别的标签信息』这一说法。一旦输出逐格明细，等于把 #27 的标签结构看了一遍，回退就不再是机械动作。"
+  },
+  "manifest_record": {
+   "required": true,
+   "artifact": "label_count",
+   "fields": [
+    "who",
+    "utc",
+    "what_read",
+    "lossyear_paths_sha256",
+    "support_mask_sha256",
+    "subblock_years",
+    "cell_years",
+    "pass",
+    "action"
+   ],
+   "must_be_appended_before": "任何 scoring"
+  },
+  "scoring_hold_zh": "计数通过之前，#27 的任何分数都不得计算——包括探针、smoke、调参、可视化。",
+  "fallback_disclosure": {
+   "trigger_condition": "#27 计数不足 → 顺延 #20",
+   "must_disclose_zh": "回退发生时须写明：#27 的标签总量已被读取，因此 #20 不是『从未接触过标签的点』。几何序位仍然成立，但 #20 的证据等级低于 #27——#27 是预注册首选点，#20 是顺延点，且其标签量在顺延前已被知晓。",
+   "forbidden": [
+    "把 #20 写成从未碰过的点",
+    "隐去 #27 的标签已被计数这一事实"
+   ],
+   "where": [
+    "方法（站点选择）",
+    "结果表脚注",
+    "局限性"
+   ]
+  },
+  "probability_note": {
+   "text_zh": "在 6 个未消耗候选中，#27 的 Hansen 损失总量最小（13,645）。#20 为 37,381（约 2.7 倍）、#21 为 82,377。因此触发回退不是小概率事件，必须预先写死而不是事后解释。",
+   "fact_check": "#22 的 9,001 更小，但 #22 已被双处女区实验消耗，不在可选集合内；『最小』仅指未消耗候选。"
+  }
+ },
+ "build_scope": {
+  "site": "gx_reserved_27",
+  "reuse": "virgin_gx_dual_confirm_20261206 的 acceptance v2 与进程级 lossyear 守卫",
+  "quarters": "2019Q1–2024Q4（24 季）",
+  "compositing_contract": "max_scenes_per_quarter = 4（源域合成契约，不得放宽）",
+  "inputs_for_all_arms": {
+   "I0": "单期 80 m token（供 I0_U / I0_S / pooled_I0）",
+   "AEF": "2019–2024 年度嵌入（η 只用 2020–2024 子集，见 metrics.eta.support_by_representation）",
+   "dNBR": "T_pair_yoy 的双时相 NBR 差（F3 统计量的原料）",
+   "dynamic_world": "trees 概率逐景 → Q4 中位数（见 reference_product）",
+   "landtrendr": "见 baseline_products.landtrendr"
+  },
+  "support_mask": {
+   "artifact": "features/support_mask.parquet",
+   "must_be_resolved_before": "任何打分",
+   "record": "manifest RESOLVED（含 sha256）",
+   "single_source_of_truth": true
+  },
+  "seal": "BUILD_SEAL 记录栅格清单与哈希；封存完成时 data/ 下不得存在 #27 的 lossyear 产物",
+  "window_grid": {
+   "window_t": 8,
+   "window_stride": 2,
+   "n_windows_24_quarters": 9,
+   "why_stride_2": "冻结文件未固定该参数；本项目每一个已建成的开发区 patch 集实测都是 stride 2。取 2 使旧滑窗基线的窗口密度与开发区可比。该选择发生在任何打分之前。"
+  },
+  "arms_scope": {
+   "verdict_arms": [
+    "dNBR_F3",
+    "I0_U",
+    "I0_S",
+    "AEF_U",
+    "AEF_S",
+    "pooled_I0",
+    "pooled_AEF"
+   ],
+   "temporalmae_status": "旧滑窗基线，不在 7 个判定臂之内",
+   "affected_by_window_grid": [
+    "TemporalMAE only"
+   ],
+   "not_affected": [
+    "主读出 T_pair_yoy（只用 Q4 配对）",
+    "I0_U / I0_S / pooled_I0（单期独立前向，{Y-1}Q4 与 {Y}Q4 两个 token）",
+    "AEF 各臂（年度嵌入）"
+   ]
+  },
+  "degraded_quarters": {
+   "2020Q1": {
+    "cells_passing": "0/961",
+    "cause": "冻结 65% 云量上限下无合格景"
+   },
+   "2022Q1": {
+    "cells_passing": "139/961 (14.5%)",
+    "cause": "单景、AOI 云量 93.9%"
+   },
+   "policy": "保留季度、不放宽上限；7 个判定臂只用 Q4 配对，均不受影响。"
+  }
+ },
+ "baseline_products": {
+  "dynamic_world": {
+   "role": "同源交叉参照（见 reference_product）",
+   "sensor_basis": "Sentinel-2 光学，逐景分类"
+  },
+  "landtrendr": {
+   "role": "基线检测器（对照），不作标签",
+   "status": "TO_BE_DOCUMENTED_AT_BUILD",
+   "must_declare_at_build": [
+    "传感器与集合（LandTrendr 典型为 Landsat 30 m，须以实际输入为准）",
+    "运行参数与版本",
+    "输出的扰动年如何映射到本协议的目标年",
+    "是否使用分段拟合幅度作为连续分数"
+   ],
+   "wording_rule_zh": "若确为 Landsat 系，它是本组里唯一非 Sentinel-2 的参照；但仍不得写成『独立验证』——算法假设、空间分辨率（30 m vs 10 m）与时间采样都不同，一致性只能作为跨传感器方向性核对。"
+  }
+ },
+ "scoring_hold": {
+  "rule": "任何 scoring 之前（含在已有区域上跑实验 A、任何探针/可视化/调参），必须先完成 git 私有远端推送，并完成 v1.8 对应 Zenodo deposition 发布与 DOI 入链。",
+  "why_zh": "预注册的意义是在结果出现之前打时间戳。实验 A 用的是已看过的区域，但它的结论同样要挂在预注册之后，否则事后消融无法与确认性部分区分。",
+  "exception": "构建 #27 的输入本身不读标签，可在两个外部锚点完成之前进行。",
+  "verification": "manifest 中须存在 PUSHED 与 ZENODO_PUBLISHED_V18 两条 EXTERNAL_ANCHOR 记录，否则 scoring 入口拒绝运行。"
+ },
+ "operating_point": {
+  "metric": "L0_fpr_target",
+  "definition_zh": "把源域负例 5% 分位阈值原样搬到目标区后，目标区负例中被判为警报的比例（零样本工作点，不在目标区重标定）。",
+  "max": 0.1,
+  "previous_value_in_dual_virgin_protocol": 0.12,
+  "change": "收紧 0.12 → 0.10",
+  "applies_to": "全部 4 个臂，逐臂单独判定；任一臂 > 0.10 即该臂在工作点判据上不通过，不得用另一臂的均值替代。",
+  "note_zh": "该门是绝对门，不是相对门；dNBR-F3 也必须过，不因其为零拟合而豁免。"
+ },
+ "reference_product": {
+  "replaces": "GLAD-S2",
+  "product": "Dynamic World V1 (trees probability)",
+  "signal": "Q4 内 trees 概率相对基期的降幅（drop），与 dNBR 降幅同向",
+  "q4_aggregation": {
+   "primary": "median",
+   "locked": true,
+   "definition_zh": "对同一格内每个有效像元，取该像元在目标年 Q4 全部可用景的 trees 概率中位数，再取基期（前一年 Q4）中位数，降幅 = 基期中位数 − 目标年中位数。",
+   "rejected": "mean",
+   "why_median": "逐景分类概率的分布在残留云、薄霾与物候边缘上右偏；均值会被少量高概率景拉高，从而系统性低估降幅。中位数对 ≤ 50% 的污染景不敏感，且与 dNBR 侧 F3 的尾部分位统计在稳健性上同族。",
+   "mean_status": "只允许作为敏感性分析报告，不得进入任何门、任何判定词、任何主表。"
+  },
+  "independence_disclaimer": {
+   "required_in_methods": true,
+   "text_zh": "Dynamic World 同样基于 Sentinel-2 光学观测，是逐景（per-scene）神经网络分类，不是独立于光学的参照源。它与 dNBR 共享同一传感器、同一大气与云掩膜前提、同一物候窗口，因此二者的一致性只能作为『同源交叉验证』，不能作为『独立观测证实』。",
+   "why_it_matters": "若把 Dynamic World 写成独立验证，等于把同源误差当作独立证据；审稿人会直接指出这一点，并连带质疑整节的验证逻辑。"
+  },
+  "role_in_ablation": "作为标签之外的第二参照，用于回答『降幅是否只存在于 Hansen 标签』；不参与任何臂的拟合，也不进入 w_src。"
+ },
+ "representations": {
+  "factorial_design": "表征 × 算子 的 2 x 2，加上每个表征各自的池化参照，再加 dNBR 参照行",
+  "arms": [
+   {
+    "id": "dNBR_F3",
+    "type": "zero_fit_statistic",
+    "score": "s = -F3_nbr_worst2",
+    "dof": 0,
+    "eta_role": "REFERENCE_ETA_IDENTICALLY_1",
+    "note_zh": "格内 3x3 子块尾部分位 + 块中位数去偏；自由度 0，无拟合。η 的分母分子都以它为参照，故其 η ≡ 1，只作参照行，不参与三档判定。"
+   },
+   {
+    "id": "I0_U",
+    "type": "learned_embedding",
+    "representation": "I0（λ_future = 0，掩码重建自监督）骨干嵌入",
+    "operator": "U",
+    "readout": "logistic_regression"
+   },
+   {
+    "id": "I0_S",
+    "type": "learned_embedding",
+    "representation": "I0 骨干嵌入",
+    "operator": "S",
+    "readout": "logistic_regression"
+   },
+   {
+    "id": "AEF_U",
+    "type": "external_embedding",
+    "representation": "AlphaEarth Foundations 年度嵌入",
+    "operator": "U",
+    "readout": "logistic_regression"
+   },
+   {
+    "id": "AEF_S",
+    "type": "external_embedding",
+    "representation": "AlphaEarth Foundations 年度嵌入",
+    "operator": "S",
+    "readout": "logistic_regression"
+   },
+   {
+    "id": "pooled_I0",
+    "type": "pooled_reference",
+    "representation": "I0",
+    "definition_zh": "同一骨干、同一时间窗、同一算子（U 与 S 各一版），但只做格内均值池化，不做子块解析；作为 I0 两个 η 的 R_pool。",
+    "readout": "logistic_regression"
+   },
+   {
+    "id": "pooled_AEF",
+    "type": "pooled_reference",
+    "representation": "AEF",
+    "definition_zh": "AEF 嵌入的格内均值池化版本；作为 AEF 两个 η 的 R_pool。",
+    "readout": "logistic_regression"
+   }
+  ],
+  "pooling_must_match_representation": "R_pool 必须与分子同表征：I0 的 η 用 pooled_I0，AEF 的 η 用 pooled_AEF；不得跨表征借用池化参照，否则 η 同时混入表征差异与池化差异。",
+  "sign_convention": "全部臂统一为 s 越大越可能为损失；dNBR 侧取负号，LR 侧取 w·x 的原始方向。",
+  "forbidden": [
+   "臂间共享拟合权重",
+   "在目标区重训或微调任何臂",
+   "用目标区标签选择池化方式或维度",
+   "把 dNBR_F3 放进三档判定（它只作 η≡1 参照）"
+  ]
+ },
+ "operators": {
+  "U": {
+   "name": "unsigned_distance",
+   "definition": "s_U = || phi(t) - phi(t0) ||_2，phi 为表征在该格/子块上的嵌入，t0 为基期",
+   "direction_agnostic": true,
+   "no_fit": true,
+   "property_zh": "无符号距离只度量『变了多少』，把林分复绿与采伐同等放大。因此 U 下的低 η 只能说明距离度量没有方向，不能说明表征丢了信号。",
+   "misuse_to_avoid": "不得用 U 的低 η 归因『表征在 80 m 层丢失信号』；该归因只允许由 S 给出。"
+  },
+  "S": {
+   "name": "directed_projection",
+   "definition": "s_S = w_S · ( phi(t) - phi(t0) )，w_S 为开发域上拟合的扰动方向单位向量",
+   "direction_agnostic": false,
+   "fit": {
+    "estimator": "在开发域上用逻辑回归拟合扰动方向，取标准化空间中的系数方向并归一化为单位向量",
+    "data": "仅开发域 train 分片：gx_northeast_mosaic、gx_southwest_mountain、gx_south_coastal_plantation、liuwd_20km 的 split_cross = train",
+    "labels": "子块 loss_share >= 0.20 为正、= 0 为负；模糊带排除（与 label_definition 同政策）",
+    "frozen_after_fit": true,
+    "artifact": "operator_S_weights",
+    "sha256_via_manifest": "FREEZE_MANIFEST.jsonl"
+   },
+   "isolation": {
+    "status": "MANDATORY",
+    "rule_zh": "S_fit 只用开发区。任何评估区、任何已消耗的处女区、以及预留确认点 #27 一律不参与拟合，也不参与方向的选择、正则强度的选择或任何形式的挑选。",
+    "excluded_from_fit": [
+     "alert_guizhou_se",
+     "alert_luoxiao",
+     "s1_wuyi_north_fj",
+     "s1_hainan_central",
+     "gx_virgin_22",
+     "gx_virgin_23",
+     "gx_reserved_27"
+    ],
+    "assertion": "S 拟合入口读取的区域白名单只含 4 个 dev 区且必须带 split_cross = train 过滤；出现白名单外区域即中止并记失败，不得静默跳过。",
+    "why_zh": "S 是有监督方向。若评估区参与拟合，η 就从『迁移后的恢复率』变成『看过答案的恢复率』，三档结论全部失效；而这类泄漏在代码里只表现为一次多余的 region 循环，事后无法从结果上察觉。",
+    "verification": "拟合产物的 manifest 必须记录实际读到的 region × split 清单，并与白名单逐项比对；不一致即拒绝签发。"
+   }
+  }
+ },
+ "unit_registry": {
+  "principle": "每条规则必须自带单位与阈值；实现代码不得自行选择单位，也不得把两个单位的数直接相减或合并。",
+  "quantities": {
+   "eta": {
+    "unit": "640 m 格-年",
+    "threshold": "L0",
+    "definition": "(R_unpool - R_pool)/(R_F3 - R_pool)"
+   },
+   "R_pool_R_unpool_R_F3": {
+    "unit": "640 m 格-年",
+    "threshold": "L0",
+    "note": "三者必须同单位同支撑集，否则 η 无意义"
+   },
+   "tier_absolute_gates": {
+    "unit": "640 m 格-年",
+    "threshold": "L0",
+    "note": "T1/T2/T3 里出现的 R_unpool - R_pool（0.10 / 0.03 / 0.05）全部是格-年 L0 召回差，不是 R@5、不是 AUC、不是子块"
+   },
+   "tier_ci": {
+    "unit": "640 m 格-年",
+    "threshold": "L0",
+    "note": "T1 的 CI 下界 0.50、T3 的差值 CI 下界 0.03，均为 η 或召回差的 95% 配对块自助区间"
+   },
+   "fallback_count_subblock": {
+    "unit": "80 m 子块-年",
+    "threshold": "子块 loss_share >= 0.20",
+    "floor": 150,
+    "role": "触发回退（与下一项同时要求）"
+   },
+   "fallback_count_cell": {
+    "unit": "640 m 格-年",
+    "threshold": "格 loss_share >= 0.02",
+    "floor": 150,
+    "role": "触发回退（与上一项同时要求）"
+   },
+   "gate_G1_G2_G3": {
+    "unit": "640 m 格-年",
+    "metric": "R@5%FPR（oracle，非 L0）",
+    "note": "G2 的 ΔR@5 与 η 的召回差是两个不同的量，不得互换"
+   },
+   "label": {
+    "unit": "双层（80 m 子块 / 640 m 格）",
+    "note": "各自阈值：子块 >= 0.20、格 >= 0.02；禁止跨层混算"
+   }
+  },
+  "known_collision": {
+   "between": [
+    "fallback_count_subblock",
+    "fallback_count_cell",
+    "eta"
+   ],
+   "why_deliberate": "回退同时守两个口径的样本量（子块-年与格-年各 150），η 守评估单位（格-年）。单位不同是刻意的，不是疏漏。",
+   "enforcement": "实现若只用一个计数触发回退、或把 η 改成子块-年，均视为违约，须重开协议。"
+  }
+ },
+ "mask_contract": {
+  "status": "MANDATORY_IDENTICAL_ACROSS_ALL_ARMS",
+  "rule_zh": "有效像元掩膜对所有表征与读出完全一致：同一份掩膜产物、同一 sha256、同一行集，全部臂（dNBR_F3 + I0_U/S + AEF_U/S + pooled_I0/AEF 共 7 个）一个字节都不许各自重算。",
+  "gates": {
+   "valid_px_min": 16,
+   "sub_canopy_share_min": 0.5,
+   "evaluated_together": true
+  },
+  "definitions": {
+   "valid_px": "该 640 m 格在该季度对内通过 S2 有效性掩膜（SCL 去云/云影/雪 + 无数据）的 10 m 像元数。",
+   "sub_canopy_share": "valid_px 中冠层像元（treecover2000 >= 50）的占比；只从冻结的 treecover2000 栅格算一次，与年份、臂、模型无关。",
+   "cell": "640 m（64 x 64 像元 @ 10 m）"
+  },
+  "artifact": {
+   "path": "features/support_mask.parquet",
+   "required_fields": [
+    "region",
+    "cell_row",
+    "cell_col",
+    "year",
+    "valid_px",
+    "sub_canopy_share",
+    "pass_mask"
+   ],
+   "sha256": "TO_BE_FILLED_AT_BUILD",
+   "single_source_of_truth": true
+  },
+  "assertions_before_any_fit": [
+   "全部臂读取的 support_mask 路径与 sha256 完全相同",
+   "全部臂的 (region, cell_row, cell_col, year) 排序后行集哈希完全相同",
+   "任一臂不得在掩膜之外再做行级过滤（含 NaN 丢弃）；若某臂特征缺失，记 NaN 并在公共支撑集上做交集，交集哈希单独登记",
+   "主分析一律跑在全部臂的公共支撑集（交集）上；单臂全支撑只作敏感性"
+  ],
+  "why_zh": "掩膜不同则 η 的臂间差异无法与样本集差异区分；此时任何『表征更好』的结论都不成立，且无法事后修补——只能重跑。",
+  "canopy_jurisdiction": {
+   "treecover_ge_50": {
+    "governs": "support_mask.sub_canopy_share 的分子（冠层像元定义）",
+    "denominator": "valid_px",
+    "threshold": 0.5,
+    "note_zh": "只决定哪些 640 m 格进入支撑集；不参与 F3 统计量与 loss_share。"
+   },
+   "treecover_gt_30_lt_255": {
+    "governs": [
+     "F3 的 canopy_px 分母",
+     "loss_share 的分子与分母",
+     "T_pair_yoy 的 Q4 配对可用判据（canopy∩valid / canopy_px >= 0.25）"
+    ],
+    "note_zh": "与 gx_virgin_22/23 完全一致，是保证 #27 与处女区在同一统计量上可比的定义。"
+   },
+   "do_not_merge": "两个冠层阈值服务于不同量，不得在方法里笼统写成一个『冠层定义』。"
+  },
+  "cross_region_comparability": {
+   "intentional_difference": true,
+   "virgin_cell_gate": "canopy_share >= 0.30，canopy = treecover2000 > 30，分母 4096（整格）",
+   "v16_cell_gate": "valid_px >= 16 且 sub_canopy_share >= 0.50，canopy = treecover2000 >= 50，分母 valid_px",
+   "why_kept": "0.50 + valid_px>=16 是冻结 v1.5 起就写死、并在最初需求中明确要求全部 7 臂共用的门；处女区也在 80 m 子块层使用 SUB_CANOPY_MIN=0.50 与 valid_px>=16，故 0.50 本身不是外来阈值，差别在于它作用的层级与冠层定义。#27 的该门通过率为 92.8%–95.4%（退化季度除外），不构成过度筛选。",
+   "must_state_in_methods": "#27 主门（valid_px>=16 且 sub_canopy_share>=0.50，冠层>=50）与处女区格级门有意不同；S1 才完整复现处女区门，S2 只改占比。两者均预注册，均不改变主分析。",
+   "pre_specified_sensitivity": {
+    "status": "PRE_SPECIFIED_BEFORE_LABEL_READ",
+    "count": 2,
+    "variants": [
+     {
+      "id": "S1_FULL_VIRGIN_GATE",
+      "label_zh": "完整复现处女区格级门（与处女区同门）",
+      "definition": "canopy = (treecover2000 > 30) 且 < 255；canopy_share = canopy_px / 4096；通过条件 canopy_share >= 0.30 且 yoy_evaluable（Q4 配对 share >= 0.25）。不使用主门的 valid_px>=16，也不使用 sub_canopy_share>=0.50。",
+      "code_reference": "gx_virgin_22/23: sup_yoy = (canopy_share >= 0.30) & yoy_evaluable；03_build_features_FIXED.py:42 CANOPY_MIN=30、:186 canopy_share、01_freeze_protocol.py:196",
+      "may_be_described_as_same_gate_as_virgin": true
+     },
+     {
+      "id": "S2_THRESHOLD_ONLY",
+      "label_zh": "只把占比阈值 0.50 降到 0.30，冠层定义不变",
+      "definition": "保留主门结构 valid_px >= 16 且 sub_canopy_share >= 0.30，冠层仍为 treecover2000 >= 50、分母仍为 valid_px。",
+      "may_be_described_as_same_gate_as_virgin": false,
+      "why_present": "用于分离『阈值变化』与『冠层定义变化』各自贡献；不得称为与处女区同门。"
+     }
+    ],
+    "common_rules": [
+     "两者都只作敏感性报告，不改主表、不改判定词、不改回退决定",
+     "结果表须逐列标明所用的支撑门（S1 / S2 / 主门），不得省略",
+     "不得在看到结果后新增第三种门或改选其中一种作为主分析"
+    ]
+   }
+  }
+ },
+ "support_contract": {
+  "primary_support": "全部臂的公共支撑集（mask_contract 交集）",
+  "sensitivity_support": "单臂全支撑（逐臂报告，不进主表）",
+  "required_reporting": [
+   "每个臂的行数、正例数、块数、格数",
+   "交集相对单臂全支撑的损失行数与损失正例数",
+   "若交集相对任一臂损失 > 10% 的行，须在正文写明原因（哪一臂缺哪些行）"
+  ],
+  "block_unit": "(region, block_idx)，121 块 / 区（按 3x3 格为一块）",
+  "bootstrap": {
+   "n": 2000,
+   "seed": 20261206,
+   "unit": "block",
+   "paired": true
+  }
+ },
+ "label_definition": {
+  "primary_unit": "80 m 子块-年",
+  "units": {
+   "subblock_80m": {
+    "positive": "loss_share >= 0.20",
+    "negative": "loss_share == 0",
+    "ambiguous_band": {
+     "low": 0.0,
+     "high": 0.2,
+     "open_low": true,
+     "open_high": false
+    },
+    "loss_share_definition": "该单元在该目标年内被 Hansen lossyear 标为损失且位于冠层掩膜内的像元数 / 该单元的冠层像元数 canopy_px；冠层掩膜为 treecover2000 > 30 且 < 255。与 gx_virgin_22/23 的实现逐字一致（03_build_features_FIXED.py:202/303 与 :342）。"
+   },
+   "cell_640m": {
+    "positive": "loss_share >= 0.02",
+    "negative": "loss_share == 0",
+    "ambiguous_band": {
+     "low": 0.0,
+     "high": 0.02,
+     "open_low": true,
+     "open_high": false
+    },
+    "loss_share_definition": "该单元在该目标年内被 Hansen lossyear 标为损失且位于冠层掩膜内的像元数 / 该单元的冠层像元数 canopy_px；冠层掩膜为 treecover2000 > 30 且 < 255。与 gx_virgin_22/23 的实现逐字一致（03_build_features_FIXED.py:202/303 与 :342）。",
+    "role": "聚合层：用于标题检测器与 R_pool / R_F3 的召回计算；不得与子块层正例混算"
+   }
+  },
+  "ambiguous_band_policy": {
+   "applies_to": [
+    "subblock_80m",
+    "cell_640m"
+   ],
+   "in_w_src_fit": "EXCLUDED",
+   "in_evaluation": "RETAINED",
+   "evaluated_as": "NEGATIVE",
+   "why_zh": "该带低于正例阈值，若判为正例即与标签定义自相矛盾；判为负例只会压低测得召回、不会抬高，是保守方向。把它整体丢弃则同时改变样本集与负例基率，反而制造新的不可比。",
+   "sensitivity": "另报一版『整带丢弃』的结果，只作敏感性，不改主表、不改判定词。",
+   "must_be_stated_in_methods": true
+  },
+  "no_cross_unit_pooling": "子块层与格层的结果不得相加、不得合并成同一张 AUROC；η 的三个召回必须在同一层上取（见 metrics.eta.unit）。",
+  "leakage_guard": "loss_share 只在拟合与评估两个明确阶段被读；建图阶段进程级守卫拒绝任何 lossyear 打开。",
+  "canopy_rule": {
+   "mask": "treecover2000 > 30 and < 255",
+   "reference": "gx_virgin_22/23, CANOPY_MIN=30 in 03_build_features_FIXED.py:42",
+   "applies_to": [
+    "subblock_80m loss_share",
+    "cell_640m loss_share",
+    "F3 canopy_px",
+    "T_pair_yoy Q4-pair share"
+   ]
+  },
+  "aligned_with_virgin": true
+ },
+ "readout": {
+  "model": "logistic_regression",
+  "library": "sklearn.linear_model.LogisticRegression",
+  "fixed_settings": {
+   "C": 0.5,
+   "penalty": "l2",
+   "solver": "lbfgs",
+   "fit_intercept": true,
+   "class_weight": null,
+   "max_iter": 2000,
+   "tol": 0.0001,
+   "random_state": 20261206,
+   "multi_class": "not_applicable_binary",
+   "n_jobs": 1
+  },
+  "class_weight_decision": {
+   "value": null,
+   "label_zh": "不加权",
+   "why_zh": "主指标是排序型（AUROC、R@5%FPR）与阈值迁移型（L0 FPR），阈值一律在源域重算而不在目标区标定；均衡加权只改变截距与分数的标定尺度，等于额外引入一个自由度，且会让源域阈值在目标区落点漂移。冻结为不加权，与『不做任何调参』一致。",
+   "balanced_status": "只允许作为敏感性报告，不得进入主表或判定词。"
+  },
+  "feature_standardization": {
+   "scaler": "StandardScaler",
+   "fit_on": "源域拟合子集（不含目标区、不含 ambiguous_band）",
+   "frozen": true,
+   "note_zh": "目标区一律 transform，不 fit；AEF 与 TemporalMAE 各自独立标准化，不共享统计量。"
+  },
+  "hyperparameter_search": {
+   "allowed": false,
+   "statement_zh": "不做任何调参：C、penalty、solver、class_weight、标准化方式全部在冻结时写死，拟合一次即终值。",
+   "cv_for_C": {
+    "used": false,
+    "statement_zh": "不允许在源域内用交叉验证挑 C。若为回应审稿而补做，必须：(1) 只在源域内做；(2) 折按空间块切（GroupKFold，groups = block_idx，5 折，shuffle = true，random_state = 20261206），不得按行随机切；(3) 结果只作诊断报告，C 仍固定 0.5，不得回填主表。",
+    "why_block_folds": "按行随机切会让同一块的相邻格同时进训练与验证，空间自相关使验证分数虚高，选出的 C 偏向更强正则的假象。"
+   }
+  },
+  "threshold": {
+   "rule": "源域负例 5% 分位，逐臂独立计算后原样搬到目标区",
+   "retune_on_target": false
+  }
+ },
+ "metrics": {
+  "primary_per_arm": [
+   "auroc_target",
+   "recall_at_5pct_fpr_target",
+   "L0_fpr_target",
+   "L0_recall_target",
+   "L0_precision_target"
+  ],
+  "eta": {
+   "role": "PRIMARY_DESCRIPTIVE_QUANTITY（决定三档结论映射，见 verdict_gates.eta_tiers）",
+   "definition": "eta = (R_unpool - R_pool) / (R_F3 - R_pool)",
+   "computed_per": "(representation, operator) 单元：I0_U / I0_S / AEF_U / AEF_S 各一个 η、各一个结论",
+   "cells": [
+    "I0_U",
+    "I0_S",
+    "AEF_U",
+    "AEF_S"
+   ],
+   "support_by_representation": {
+    "I0_U": {
+     "years": "全部目标年（2019–2024 中 T_pair_yoy 可达者）",
+     "support": "全年份支撑集"
+    },
+    "I0_S": {
+     "years": "同上",
+     "support": "全年份支撑集"
+    },
+    "AEF_U": {
+     "years": "2020–2024",
+     "support": "2020–2024 共同支撑集",
+     "why": "AEF 嵌入只覆盖 2020 起的年份"
+    },
+    "AEF_S": {
+     "years": "2020–2024",
+     "support": "2020–2024 共同支撑集"
+    },
+    "rule_for_AEF_cells": "AEF 两格的三个召回（R_pool、R_unpool、R_F3）必须全部在 2020–2024 共同支撑集上重算，包括 R_F3；不得用全年份的 R_F3 与 2020–2024 的 R_pool/R_unpool 拼一个 η。",
+    "support_hash": "每个格单独记录支撑集行集哈希，写进结果表脚注"
+   },
+   "comparability_warning": {
+    "text_zh": "I0 的 η 与 AEF 的 η 支撑集不同，不能当作同一指标直接并排比较；四格表必须带『支撑集』列，并在表头注明。跨表征的差异同时包含表征差异与支撑集差异，正文不得把二者归因于单一来源。",
+    "allowed_use": "四格各自与自己表征内的池化参照比较（这才是 η 的本义）；跨表征只作描述性并列",
+    "forbidden": "用 AEF 的 η 与 I0 的 η 的大小差下『某表征更好』的结论"
+   },
+   "region_aggregation": {
+    "pooled_allowed_only_if": "参与合并的各区 η 符号一致（全部 > 0 或全部 < 0）。符号不一致时只报分区 η，不报合并值。",
+    "why_zh": "η 是比值，分区符号相反时合并会相互抵消，得到一个『看起来中等』的数，掩盖了机制在两个区不同这一事实。",
+    "grouping": {
+     "group_A_confirmatory": {
+      "regions": [
+       "gx_virgin_22",
+       "gx_virgin_23"
+      ],
+      "evidence_grade": "单次确认（预注册 + 一次开箱）",
+      "pooling_within_group": "允许，但须先过符号一致规则"
+     },
+     "group_B_posthoc": {
+      "regions": [
+       "alert_guizhou_se",
+       "alert_luoxiao",
+       "s1_wuyi_north_fj"
+      ],
+      "evidence_grade": "post-hoc",
+      "pooling_within_group": "优先分区报告；如合并须显式标注 post-hoc"
+     },
+     "applicability_boundary": {
+      "regions": [
+       "s1_hainan_central"
+      ],
+      "evidence_grade": "适用边界（不作效能证据）",
+      "pooling_within_group": "禁止合并——只报分区值",
+      "why_zh": "海南是热带雨林，与亚热带常绿林/人工林的扰动机制不同；既有结果显示该区主终点塌陷（R@5 0.2891）。把它的 η 并入任何合并估计，会把『不适用』平均成『部分适用』。它只用于标定适用边界。"
+     },
+     "target_27": {
+      "regions": [
+       "gx_reserved_27"
+      ],
+      "evidence_grade": "本次预留确认点（预注册、一次揭示）"
+     }
+    },
+    "cross_group_rule": "A 组与 B 组不得合并成一个 η 数字。两组证据等级不同（单次确认 vs post-hoc），合并会把 post-hoc 的结论洗成确认性结论。",
+    "reporting": "结果表按组分行，组标题写明证据等级；跨组只允许做方向一致性叙述，不允许给合并点估计与区间。"
+   },
+   "dNBR_reference": "dNBR_F3 的 η ≡ 1（分子等于分母），只作参照行；不参与三档判定，也不计入多重比较",
+   "recall_convention": "三个 R 一律取 L0 阈值下的召回；L0 阈值 = 源域负例 5% 分位，逐臂在源域算出后原样搬到目标区，目标区不重标定。",
+   "unit": "640 m 格-年（R_pool 与 R_unpool 必须在同一层、同一支撑集上取）",
+   "R_pool": "同表征的池化参照臂在 L0 阈值下的召回：I0 的 η 用 pooled_I0，AEF 的 η 用 pooled_AEF，不得跨表征借用",
+   "R_unpool": "同表征、同一算子，但按 80 m 子块解析后再聚合到格的臂，在 L0 阈值下的召回",
+   "R_F3": "dNBR-F3 零拟合在 L0 阈值下的召回（四格共用同一分母项）",
+   "why_not_auc": {
+    "text_zh": "AUC 是全域积分，对低虚警端不敏感；本文主张恰恰是低虚警端（5% 预算 / L0 工作点）的行为。用 AUC 之比描述『恢复了多少』，会在池化把尾部信号抹平、但整体排序尚可的情形下给出偏高的恢复率，从而掩盖瓶颈。",
+    "consequence": "AUC 之比降为附表，只作量级参照，不参与三档映射、不进判定词。"
+   },
+   "degenerate_guard": {
+    "tier_reporting_min": 0.15,
+    "rule": "仅当 R_F3 - R_pool >= 0.15 时才报 η 并进入三档判定（与草案一致）。",
+    "below_0.15": "ETA_NOT_REPORTABLE_SMALL_DENOMINATOR：不报点估计、不给档，只报 R_F3 / R_pool / R_unpool 的绝对差与各自 CI。",
+    "appendix_band": {
+     "range": [
+      0.05,
+      0.15
+     ],
+     "open_low": true,
+     "require_bootstrap_ci_width_le": 0.3,
+     "flag": "EXPLORATORY_WIDE_DENOMINATOR",
+     "used_in_tiers": false,
+     "used_in_main_text": false,
+     "why_zh": "分母在 0.05–0.15 时 η 的自助区间会明显变宽，容易整段落进 T1–T2 的边界或触发『分母不稳』分支。允许它在附表出现，但必须先过 CI 宽度 ≤ 0.30：T1 与 T2 的分界相距 0.40，宽度超过 0.30 的区间无法区分相邻两档，报出来只是噪声。",
+     "rationale_for_0_30": "0.30 = 0.75 x 相邻档位间距（0.70 - 0.30 = 0.40）；超过此宽度的区间必然同时压住两个档位。"
+    }
+   },
+   "ci": {
+    "method": "配对块自助，2000 抽，seed 20261206，单元 (region, block_idx)；每一抽内重算三个召回再取比值，取百分位区间",
+    "level": 0.95,
+    "note_zh": "比值不得用三个独立区间拼，必须在同一抽内重算，否则区间宽度失真。"
+   },
+   "appendix": {
+    "name": "eta_auroc",
+    "definition": "eta_auroc = (auroc_target - 0.5) / (auroc_source - 0.5)",
+    "location": "附表",
+    "used_in_verdict": false
+   },
+   "definition_pinned_here": true,
+   "provenance_note": "承自草案 recovery_ratio 一节；v1.0 曾误改为 AUC 之比并退出判定，v1.1 已恢复为召回口径并重新接入三档映射。"
+  },
+  "contrasts_and_multiplicity": {
+   "contrast": "每个非池化臂 − dNBR_F3（I0_U / I0_S / AEF_U / AEF_S 共 4 个对比）",
+   "statistic": "配对块自助 2000 抽，seed 20261206",
+   "multiplicity": {
+    "corrected_family": {
+     "name": "ARM_VS_F3",
+     "contrast": "R_unpool(arm) - R_F3",
+     "metric": "R@5%FPR（oracle 召回，非 L0）",
+     "unit": "640 m 格-年",
+     "k": 4,
+     "arms": [
+      "I0_U",
+      "I0_S",
+      "AEF_U",
+      "AEF_S"
+     ],
+     "method": "Holm-Bonferroni，alpha 0.05",
+     "sidedness": "双侧（two-sided）。F3 可能反过来优于某个臂，负方向的结果同样必须报告，不得只报正方向。",
+     "family_scope": "family 按证据组分别计算，绝不跨组合并：目标组（#27）m = 4；A 组（gx_virgin_22/23）若跑 G2 则 m = 4；B 组（post-hoc）m = 4。各组分别给 Holm 校正后的 p，并在表头标明所属组与 m。",
+     "why_separate_families": "把 post-hoc 区与确认区放进同一个校正族，等于在统计层面把两者当成同一证据等级，与『不跨组合并 η』的原则自相矛盾。",
+     "reporting_duty": "无论是否显著，四个臂的 Δ 点估计、95% CI、符号都必须逐臂报出；不得只报显著项。",
+     "governs": "只管辖『某臂显著优于 F3』这一类陈述（G2）",
+     "does_not_govern": "不管辖 η、不管辖三档判定、不管辖 T1/T2/T3 的绝对门槛"
+    },
+    "second_family_if_claimed": {
+     "name": "POOLING_CONTRAST",
+     "contrast": "R_unpool - R_pool",
+     "metric": "L0 阈值下的召回",
+     "unit": "640 m 格-年",
+     "k": 4,
+     "method": "Holm，m = 4，独立 family",
+     "rule": "若正文要对『去稀释显著提升』下结论，必须在本 family 内单独校正；两个 family 不得混算，也不得合并成 m = 8 的池子",
+     "default": "不主动下显著性结论；只作为 T1/T2/T3 的门槛判据（阈值比较，非检验）"
+    },
+    "not_corrected": {
+     "eta_tiers": "三档是阈值映射，不是假设检验；所用 CI 为未校正的 95% 配对块自助区间，不得称为『显著』",
+     "eta_point": "η 的点估计不做检验",
+     "descriptive": "绝对值、分层召回、单区 η 均为描述量，不做多重校正"
+    },
+    "wording_rule": "禁止把『η 落在 T1』写成『显著』；禁止把『Holm 校正后显著』写成『进入 T1』。两句必须分处不同段落，并各自标注所依据的量（η vs ΔR@5）。",
+    "oracle_wording_rule": "G2 的 R@5 是 oracle 上界（阈值按目标区真值事后选取），因此『某臂显著优于 F3』只能表述为排序能力的上界差异，不得写成可部署性能、也不得写成固定虚警预算下的收益；后者只由 L0 工作点指标（R@L0、L0 FPR）支撑。",
+    "why_zh": "η 已用 R_F3 归一化，本身就吸收了 F3 的水平；再对『η 是否 > 0』做检验会与 G2 重复计数。把两条结论线分开写，读者才不会把档位当成显著性。"
+   }
+  }
+ },
+ "verdict_gates": {
+  "arm_level": {
+   "L0_fpr_le_0.10": "逐臂硬门",
+   "recall_at_5pct_fpr_ge_0.50": "逐臂报告，不设硬门（F3 参考值 0.5442）"
+  },
+  "ablation_level": [
+   {
+    "id": "G1",
+    "rule": "dNBR_F3 在目标区复现：R@5%FPR >= 0.50 且 L0 FPR <= 0.10",
+    "else": "SITE_NOT_REPRODUCIBLE：消融结论作废，只报复现失败"
+   },
+   {
+    "id": "G2",
+    "rule": "四个非池化臂（I0_U / I0_S / AEF_U / AEF_S）中任一相对 F3 的 |ΔR@5| >= 0.05 且双侧配对 CI 排除 0（Holm 按证据组分别校正，组内 m = 4）",
+    "sidedness": "双侧；负方向（F3 优于某臂）同样构成可报告结果",
+    "metric_note": "R@5 为 oracle 上界（在目标区按真值选取最佳阈值），不是固定工作点下的可部署性能",
+    "verdict_if_true": "REPRESENTATION_GAIN（仅指排序上界；不得写成可部署提升）",
+    "verdict_if_false": "NO_REPRESENTATION_GAIN"
+   },
+   {
+    "id": "G3",
+    "rule": "增益臂同时满足 L0 FPR <= 0.10",
+    "else": "GAIN_NOT_OPERATIONAL（增益只在非工作点成立）"
+   }
+  ],
+  "eta_tiers": {
+   "status": "PRE_SPECIFIED_BEFORE_BUILD",
+   "scope": "逐 (representation, operator) 单元独立判定：I0_U / I0_S / AEF_U / AEF_S 各出一个档位词，共 4 个结论。dNBR_F3 的 η ≡ 1，只作参照行，不判定。",
+   "evaluated_in_this_order": [
+    "0. degenerate_guard：若 R_F3 - R_pool < 0.15 → ETA_NOT_REPORTABLE_SMALL_DENOMINATOR，停止，不给档（0.05–0.15 只允许进附表且须 CI 宽度 <= 0.30）",
+    "1. 由 η 的区间落位确定候选档（见 tiers）",
+    "2. 用该档的 absolute_gates 复核；任一不满足则降档（不得升档）",
+    "3. T3 追加算子前提：只有算子 = S 的单元才允许落 T3；算子 = U 的单元不得落 T3",
+    "4. 跨算子映射：同一表征下若 U 落 T3 而 S 落 T1/T2 → 结论写 METRIC_NEEDS_DIRECTIONALITY，不写 T3",
+    "5. 输出档位词 + 三个绝对召回 + η 点估计与区间，四者必须同时出现在结果表里"
+   ],
+   "tiers": [
+    {
+     "id": "T1",
+     "word": "POOLING_IS_THE_BOTTLENECK",
+     "word_zh": "池化是主要瓶颈",
+     "eta_rule": "η >= 0.70 且 η 的 95% CI 下界 >= 0.50",
+     "applies_to_operator": [
+      "U",
+      "S"
+     ],
+     "absolute_gates": [
+      "R_unpool - R_pool >= 0.10（单位：640 m 格-年、L0 阈值召回差；防小分母放大）",
+      "R_unpool >= 0.50（单位：640 m 格-年、L0 召回；防『恢复了一个本就很低的量』）",
+      "L0 FPR <= 0.10（该臂在工作点可用）"
+     ],
+     "downgrade_if_failed": "T2",
+     "claim_allowed_zh": "去稀释（把格均值换成子块尾部）能恢复 F3 相对池化的多数召回损失，且恢复后的绝对召回与工作点都站得住。"
+    },
+    {
+     "id": "T2",
+     "word": "SHARED_BOTTLENECK",
+     "word_zh": "共同瓶颈",
+     "eta_rule": "0.30 <= η < 0.70；或 η >= 0.70 但 CI 下界 < 0.50；或 T1 的绝对门未全过",
+     "applies_to_operator": [
+      "U",
+      "S"
+     ],
+     "absolute_gates": [
+      "R_unpool - R_pool >= 0.03（单位：640 m 格-年、L0 阈值召回差）",
+      "L0 FPR <= 0.10"
+     ],
+     "downgrade_if_failed": "T3_ONLY_IF_OPERATOR_S_ELSE_U_BOTTLENECK_UNDEFINED",
+     "claim_allowed_zh": "池化与表征各占一部分：去稀释只回收了一部分，剩余缺口不能归给单一环节。"
+    },
+    {
+     "id": "T3",
+     "word": "REPRESENTATION_LOST_AT_80M",
+     "word_zh": "表征在 80 m 层已丢失信号",
+     "eta_rule": "η < 0.30，且该 η 来自有向算子 S",
+     "applies_to_operator": [
+      "S"
+     ],
+     "operator_precondition": "OPERATOR_MUST_BE_S：无符号距离 U 下的低 η 只说明『距离度量没有方向』，不构成表征结论；U 单元在 η < 0.30 时不得落 T3。",
+     "absolute_gates": [
+      "R_unpool - R_pool <= 0.05（单位：640 m 格-年、L0 阈值召回差；必须同时确认去稀释确实买不到东西，否则是分母问题不是表征问题）",
+      "R_unpool - R_pool 的 95% 配对块自助区间覆盖 0，或下界 < 0.03（同一单位与阈值：640 m 格-年、L0 召回）"
+     ],
+     "if_absolute_gates_failed": "ETA_LOW_BUT_DENOMINATOR_UNSTABLE（改报绝对差，不下表征结论）",
+     "claim_allowed_zh": "即使把池化换成子块尾部、并用有向投影把复绿与采伐分开，召回仍上不去——扰动方向在 80 m 子块层就已经没有留在表征里。"
+    }
+   ],
+   "cross_operator_mapping": {
+    "rule": "对同一表征（I0 或 AEF），比较 U 单元与 S 单元的档位：",
+    "cases": [
+     {
+      "when": "U 落 T3（或 η_U < 0.30）且 S 落 T1 或 T2",
+      "conclusion": "METRIC_NEEDS_DIRECTIONALITY",
+      "conclusion_zh": "度量需要有向化",
+      "meaning_zh": "表征保留了扰动方向，只是无符号距离把它淹掉了；这是度量设计问题，不是表征容量问题。",
+      "forbidden_wording": "不得写成『表征在 80 m 层丢失信号』"
+     },
+     {
+      "when": "U 与 S 同档",
+      "conclusion": "取该档位词，并在正文注明两算子一致",
+      "meaning_zh": "方向性不是解释变量，结论对算子不敏感。"
+     },
+     {
+      "when": "U 落 T1/T2 而 S 落 T3",
+      "conclusion": "INCONSISTENT_ACROSS_OPERATORS",
+      "conclusion_zh": "跨算子不一致，须先查实现再解释",
+      "meaning_zh": "有向投影反而更差，通常意味着 w_S 拟合不稳或符号约定错，属实现问题优先。"
+     }
+    ],
+    "reporting_requirement": "四格结论必须并列出现在同一张表里；不得只报其中一格，也不得用四格平均得出一个总档位。"
+   },
+   "monotonicity_rule": "只允许降档，不允许升档；档位词必须与 η 区间、绝对召回、L0 FPR、算子前提四者同时自洽。",
+   "tier_is_not_a_test": {
+    "statement_zh": "三档是预先写死的阈值映射，不是假设检验。档位里的 CI 为未做多重校正的 95% 配对块自助区间；『η 落 T1』与『Holm 校正后显著』是两条独立的结论线，后者只由 metrics.contrasts_and_multiplicity.corrected_family（ARM_VS_F3，m = 4）管辖。",
+    "consequence": "任何把档位写成显著性、或把显著性写成档位的句子，都视为违规表述。"
+   },
+   "must_appear_in": [
+    "结果主表（四格并列）",
+    "摘要结论句",
+    "讨论节的机制归因段"
+   ],
+   "forbidden": [
+    "用 η 点估计单独下结论而不报区间",
+    "用 η_auroc 的档位替换 η_recall 的档位",
+    "在三档之外新造第四档措辞（跨算子映射词不算档位，不得替代档位）",
+    "用 U 单元的低 η 落 T3",
+    "把四格平均成一个总档位",
+    "把 dNBR_F3 放进四格判定"
+   ]
+  },
+  "no_partial_upgrade": "不得用臂间均值、不得用某一损失层的局部增益升级判定词；三档结论只按 eta_tiers 机械产出。"
+ },
+ "pretraining_disclosure": {
+  "required_in_methods": true,
+  "factual_scope": {
+   "run": "data/artifacts_v2/runs/multi4_v2_clean",
+   "regions": [
+    "liuwd_20km",
+    "gx_northeast_mosaic",
+    "gx_southwest_mountain",
+    "gx_south_coastal_plantation"
+   ],
+   "quarters": "2019Q1–2024Q4（24 季）",
+   "split_column": "split_cross",
+   "samples": {
+    "train": 7956,
+    "val": 3965,
+    "test": 5778
+   },
+   "labels_used": "无（纯掩码重建自监督）",
+   "normalisation_source": "3 个区域的 train 块"
+  },
+  "target_region_exposure": {
+   "reserved_27_in_pretraining_corpus": false,
+   "evidence": "候选点 #27 在冻结时未下载任何像素；预训练语料仅含上述 4 区，且语料构建早于 #27 的任何影像获取。"
+  },
+  "unlabeled_exposure_to_disclose": [
+   "gx_south_coastal_plantation 的 split_cross = test 分片（5778 样本）在自监督预训练中被读过无标签影像；该区在既往评估中被用作留出区。",
+   "因此『留出区从未被模型见过』这一表述不成立；正确表述是『留出区从未被标签监督过』。"
+  ],
+  "methods_sentence_zh": "自监督预训练仅使用上述 4 个区域 2019Q1–2024Q4 的无标签 Sentinel-2 影像，不使用任何损失标签；其中 gx_south_coastal_plantation 的 test 分片影像在预训练阶段被无标签地读过，因此该区不构成『模型未见过的影像』，只构成『未被标签监督过的样本』。本次消融的目标区（候选点 #27）在冻结前未下载任何像素，未进入预训练语料。",
+  "why_zh": "这不构成标签泄漏，但审稿人一定会问；写成『未接触』会在被追问时变成可信度问题，写成『接触过影像、未接触标签』则是一次性把边界讲清。"
+ },
+ "manual_interpretation": {
+  "status": "FRAME_MUST_BE_FROZEN_BEFORE_ANY_IMAGE_IS_SHOWN",
+  "sequence_lock": [
+   "1. 先封存 v1.9（含抽样种子与分层定义）并追加 manifest SEALED",
+   "2. 推送私有仓库并完成 v1.9 Zenodo deposition 与 DOI 入链",
+   "3. 从完整 support_mask 计算每层全体总数并写入记录",
+   "4. 生成样本清单并计算 sha256，写入 FREEZE_MANIFEST.jsonl",
+   "5. 之后才导出图集包",
+   "6. 判读者在看到任何图片之前，清单哈希已存在且不可改"
+  ],
+  "scope_note": {
+   "manual_reference_validates": "80 m 子块-年产品",
+   "does_not_validate": "640 m 格-年头条数字",
+   "headline_640m_reference": "约 L0 召回 0.49 / 实测虚警 3.86%（用户提供口径；正文须以最终结果表复核）",
+   "native_80m_reference": "约召回 0.68 / 虚警 3.87%（用户提供口径；正文须以检测器输出复核）",
+   "rule_zh": "摘要与结果必须写明人工判读验证的是 80 m 产品，不得让读者以为它验证了格级头条数字。"
+  },
+  "unit": "80 m 子块-年",
+  "strata": {
+   "definition_zh": "2 x 2：F3 报警（是/否） × Hansen 标签（正/负）。",
+   "f3_alarm": {
+    "score": "s_F3_sub = -dNBR_debiased_sub",
+    "threshold": 0.08059430271387094,
+    "threshold_source": "FrozenThresholds.subblock_80m_5pct，仅由源域负例 5% 分位得出",
+    "target_labels_used_for_threshold": false,
+    "shared_across_regions": true,
+    "row_eligibility": "2020–2024 目标年，support_mask 通过且 Q4 配对可用的 80 m 子块-年",
+    "note": "三个区共用同一冻结阈值，不在任何区重标定。"
+   },
+   "hansen_label": {
+    "positive": "subblock loss_share >= 0.20",
+    "negative": "subblock loss_share == 0",
+    "ambiguous_band": "(0, 0.20) excluded from sampling"
+   },
+   "cells": [
+    {
+     "id": "A_alarm_pos",
+     "f3_alarm": true,
+     "hansen": "positive",
+     "n_min": 80
+    },
+    {
+     "id": "B_alarm_neg",
+     "f3_alarm": true,
+     "hansen": "negative",
+     "n_min": 80
+    },
+    {
+     "id": "C_noalarm_pos",
+     "f3_alarm": false,
+     "hansen": "positive",
+     "n_min": 80
+    },
+    {
+     "id": "D_noalarm_neg",
+     "f3_alarm": false,
+     "hansen": "negative",
+     "n_min": 150
+    }
+   ],
+   "sampling": "层内无放回随机抽样；若某层不足 n_min，取全层并在记录中写明不足，不得跨层补足。",
+   "seed": 20261206
+  },
+  "sampling_frames": {
+   "frame_A_confirmatory": {
+    "regions": [
+     "gx_virgin_22",
+     "gx_virgin_23"
+    ],
+    "n_total": 390,
+    "evidence_grade": "单次确认（预注册 + 一次开箱）",
+    "within_frame": "区域为附加分层变量；每个 2x2 层的 n 按两区该层大小成比例分配，最大余数法取整；每区每层至少 1 个（层非空时）。"
+   },
+   "frame_27": {
+    "regions": [
+     "gx_reserved_27"
+    ],
+    "n_total": 390,
+    "evidence_grade": "本次预留确认点（预注册、一次揭示）"
+   },
+   "pooling_across_frames": "禁止；两个框分别抽样、分别报告。"
+  },
+  "sample_list": {
+   "path": "manual_interpretation/sample_list.parquet",
+   "fields": [
+    "sample_uid",
+    "region",
+    "cell_row",
+    "cell_col",
+    "sub_id",
+    "year",
+    "stratum_id"
+   ],
+   "sha256": "TO_BE_WRITTEN_BEFORE_EXPORT",
+   "hash_written_before_any_export": true,
+   "strata_totals_record": "manual_interpretation/STRATA_TOTALS.json",
+   "strata_totals_must_be_computed_before_sampling": true
+  },
+  "reader_plan": {
+   "reader_1": "全部 780 个样本",
+   "reader_2": "随机 30%（234 个，seed 20261206）用于 κ",
+   "third_reader": "仅裁决不一致项",
+   "blind_to": [
+    "层信息",
+    "模型分数",
+    "臂身份",
+    "另一判读者的结果"
+   ],
+   "agreement": "Cohen's kappa；kappa < 0.60 时进入第三人裁决，并报告分歧率"
+  },
+  "precision_recall_priority": {
+   "primary": "报警子块的精确率（A_alarm_pos 与 B_alarm_neg 两层）",
+   "secondary_exploratory": "召回相对于人工参考",
+   "expected_width": "精确率在每层 80 个时 95% CI 半宽约 0.11（宽度约 0.22）；召回为次要探索性，预期 95% CI 宽度约 0.10–0.12。",
+   "why_recall_wide": "双负层占面积约 84%，真实采伐比例很低；把双负层从 150 加到 300 主要收紧负例侧，不会同比例收紧召回，因为多数 Hansen 正例在两个 Hansen 阳性层。",
+   "rule_zh": "不得把召回的宽区间写成精确估计；召回只作次要、探索性结论。"
+  },
+  "temporal_alignment": {
+   "triplet": [
+    "{Y-1}Q4",
+    "{Y}Q4",
+    "{Y+1}Q4"
+   ],
+   "question_zh": "在这个窗口内是否发生了冠层损失？",
+   "year_boundary": "跨年边界的情况单独标记，不得直接判为 Hansen 漏记。",
+   "why": "Hansen lossyear 是日历年损失，F3 是 {Y-1}Q4 到 {Y}Q4 的对比；单图判读会把时间错位误当成漏记。"
+  },
+  "export_package": {
+   "strip_fields": [
+    "stratum_id",
+    "region",
+    "score",
+    "rank",
+    "arm_id"
+   ],
+   "filename_scheme": "随机 UUID（不含层号、区名、序号）",
+   "order": "整体随机打乱（seed 20261206），不得按层或按分数排序",
+   "no_sidecar": "图集包内不得附任何可反推分层的元数据文件",
+   "images_per_sample": 3,
+   "image_labels": "仅给季度标签，不给 Hansen 或 F3 信息"
+  },
+  "why_zh": "若分层或样本清单在看到图片之后才定，判读集就变成了可以挑的样本；哈希先落盘是唯一能证明『没挑过』的手段。"
+ },
+ "prohibitions": [
+  "不得在冻结后修改 reserved_site、fallback_rule.floor、operating_point.max、q4_aggregation.primary、readout.fixed_settings 任一字段",
+  "不得在目标区重标定阈值或重训任何臂",
+  "不得因结果不理想而顺延候选点（顺延只允许由 fallback_rule 的标签计数触发，且只一次）",
+  "不得用 mean 聚合的 Dynamic World 替换 median 主分析",
+  "不得把 Dynamic World 表述为独立于光学的验证",
+  "不得在臂间使用不同掩膜或不同行集后仍比较 η",
+  "不得用交叉验证挑 C 后回填主表",
+  "不得在判读样本清单哈希落盘前导出任何图集",
+  "不得用 eta_auroc 的档位替换 eta_recall 的档位，也不得只报 η 点估计不报区间",
+  "不得把 support_mask / sample_list / operator_S_weights 的哈希写回本文件（一律进 FREEZE_MANIFEST.jsonl）",
+  "不得在 η 分母 < 0.15 时给出三档结论（0.05–0.15 只允许进附表且须 CI 宽度 <= 0.30）",
+  "不得用无符号算子 U 的低 η 落 T3 或写『表征在 80 m 层丢失信号』",
+  "不得把四格结论平均成一个总档位，也不得只报其中一格",
+  "不得让 S_fit 读到任何评估区、处女区或 #27 的像素或标签",
+  "不得跨表征借用池化参照（I0 的 η 必须用 pooled_I0，AEF 的必须用 pooled_AEF）",
+  "不得把『η 落 T1』写成『显著』，也不得把『Holm 校正后显著』写成『进入 T1』",
+  "不得把回退计数改成 640 m 格-年，也不得把 η 改成 80 m 子块-年（见 unit_registry.known_collision）",
+  "不得用全年份的 R_F3 与 2020–2024 的 AEF 召回拼一个 η",
+  "不得把 A 组（双处女区）与 B 组（post-hoc 外部区）合并成一个 η 数字",
+  "不得在分区 η 符号不一致时仍报合并值",
+  "不得把回退计数并入建图步骤，也不得在计数闸门通过前计算 #27 的任何分数（含探针与可视化）",
+  "回退发生时不得把 #20 写成从未接触过标签的点",
+  "不得在两个外部锚点（git 推送、OSF DOI）完成前运行任何 scoring，包括实验 A",
+  "不得在 support_mask 的 RESOLVED 记录落盘前开始任何打分"
+ ],
+ "audit_gaps_closed": [
+  {
+   "id": "AG-1",
+   "gap": "掩膜一致性未覆盖",
+   "closed_by": "mask_contract（valid_px >= 16 且 sub_canopy_share >= 0.50，全部臂共用一份掩膜产物 + 行集哈希断言）"
+  },
+  {
+   "id": "AG-2",
+   "gap": "逻辑回归固定设置写不全",
+   "closed_by": "readout.fixed_settings（C=0.5、class_weight=None、random_state=20261206、lbfgs/l2、max_iter=2000）+ 禁止调参 + 若补做 CV 则按空间块 GroupKFold"
+  },
+  {
+   "id": "AG-3",
+   "gap": "0 < loss_share < 0.20 子块在评估中的归属未定",
+   "closed_by": "label_definition.ambiguous_band_policy（拟合排除、评估保留、计为负例，另报整带丢弃的敏感性）"
+  },
+  {
+   "id": "AG-4",
+   "gap": "I0 预训练数据范围未披露",
+   "closed_by": "pretraining_disclosure（4 区 / 24 季 / 无标签 / coastal test 分片影像被读过）+ 可直接引用的方法句"
+  },
+  {
+   "id": "AG-5",
+   "gap": "人工判读抽样框未先冻结",
+   "closed_by": "manual_interpretation（分层 + seed + 清单哈希先落盘 + 图集隐层打乱 + 双人盲判 + kappa）"
+  },
+  {
+   "id": "AG-6",
+   "gap": "参照产品与独立性表述",
+   "closed_by": "reference_product（Dynamic World trees 降幅替代 GLAD-S2；Q4 中位数写死；同源光学不可称独立）"
+  }
+ ],
+ "change_control": {
+  "policy": "v1.8 为最后一次规则修订。此后直到读标签、回退计数与任何打分完成，不再改任何规则；只允许机械执行、按 PENDING 追加哈希、追加外部锚点。任何进一步改动须新建 v1.9 并重新锚定。",
+  "seal_pointer": "本文件不得内嵌自身 sha256（自指会失效）；最终哈希只写在 ABLATION_CRITERIA_LOCKED.sha256 与 FREEZE_MANIFEST.jsonl 的第一条记录里。",
+  "pre_build_attestation": {
+   "requirement": "build_record 落盘之前，必须再运行一次 `append_freeze_manifest.py --verify`，并把完整输出连同时间戳存档到 data/reports_v2/ablation_freeze_20261206/attest/。",
+   "why_zh": "冻结时点将来一定会被质疑。一条带时间戳的 verify 记录能同时证明三件事：文件字节未变、seal 是哪一个、当时还有哪些 PENDING；这比任何叙述都硬。",
+   "must_contain": [
+    "UTC 时间戳",
+    "seal seq 与 sha256",
+    "pending 列表",
+    "执行者",
+    "命令原文"
+   ],
+   "gate": "attest 文件缺失或 sha256 与当次不符时，build 入口必须拒绝启动。"
+  },
+  "verification": "构建入口必须先校验本文件 sha256，不匹配即拒绝运行。",
+  "append_only_manifest": {
+   "path": "data/reports_v2/ablation_freeze_20261206/FREEZE_MANIFEST.jsonl",
+   "rule": "只追加、不覆盖、不重写；每行一条 JSON 记录，字段固定 {seq, utc, artifact, path, sha256, status, note}",
+   "why_zh": "support_mask 与 sample_list 的哈希在冻结之后才产生。若把它们写回已计算过 SHA-256 的冻结 JSON，冻结哈希立即失效，冻结就不再是冻结；因此后续哈希一律进追加清单，冻结文件本身保持字节不变。",
+   "pending_records_required": [
+    {
+     "artifact": "support_mask",
+     "must_be_appended_before": "第一次拟合",
+     "status": "PENDING"
+    },
+    {
+     "artifact": "sample_list",
+     "must_be_appended_before": "第一次导出图集",
+     "status": "PENDING"
+    },
+    {
+     "artifact": "operator_S_weights",
+     "must_be_appended_before": "第一次用 S 打分",
+     "status": "PENDING"
+    }
+   ],
+   "verification": "构建入口与判读入口各自校验清单中对应 artifact 的 status 已从 PENDING 变为 RESOLVED，且 sha256 与磁盘文件一致。",
+   "hash_chain": {
+    "status": "REQUIRED_FROM_SEQ_9",
+    "rule": "从 seq 9 起，每条记录必须带 prev_sha256，值为上一条记录原始行的 sha256；首条链式记录（seq 9）的 prev_sha256 指向 seq 8 那一行。",
+    "why_zh": "本机文件在原理上可被改写。链式结构让任何中间记录被删改都会在后续记录的 prev_sha256 上失配，不需要信任任何单点。",
+    "verification": "`append_freeze_manifest.py --verify` 逐条重算链；断链即报错并拒绝构建。",
+    "prefix": "seq 1–8 早于链式约定，其完整性由 seq 9 的 prev_sha256 锚定"
+   },
+   "external_anchors": {
+    "status": "REQUIRED_BEFORE_BUILD",
+    "why_zh": "链式只保证内部一致；对外部审稿人，最有说服力的是本机之外的时间戳。",
+    "anchors": [
+     {
+      "id": "private_git",
+      "action": "推送证据仓库到私有 GitHub 远端并读取服务器端 pushed_at",
+      "note": "客户端时间不作锚点。"
+     },
+     {
+      "id": "zenodo",
+      "action": "发布 v1.8 证据包 Zenodo deposition，取得 DOI 并写入 EXTERNAL_ANCHOR",
+      "note": "取代原 osf 锚点；OSF 文本仅作历史材料，不构成计数或 scoring 的前置条件。"
+     }
+    ],
+    "record_requirement": "两项完成情况（提交哈希/服务器端推送时间、Zenodo DOI/记录 URL/服务器创建时间）追加进 manifest，作为 EXTERNAL_ANCHOR 记录。"
+   }
+  },
+  "v16_note": "v1.6 以新文件发布，v1.5 只读保留；冻结文件哈希写在 ABLATION_CRITERIA_LOCKED_v1.6.sha256 与 manifest 的 SEALED 记录里。",
+  "v17_note": "v1.7 以新文件发布，v1.5 / v1.6 只读保留；哈希写在各自 sidecar 与 manifest 的 SEALED 记录里。",
+  "v18_note": "v1.8 以新文件发布，v1.5 / v1.6 / v1.7 只读保留；哈希写在各自 sidecar 与 manifest 的 SEALED 记录里。"
+ },
+ "sealed_after_build": {
+  "value": true,
+  "why_legal_zh": "v1.5、v1.6、v1.7 都在建图之后、标签读取之前发布。v1.8 只把外部时间锚点的权威从 OSF DOI 替换为 Zenodo DOI，不改变任何统计判据、阈值、计数集合或判定词；发生在标签读取和回退计数之前。",
+  "v15_file": "ABLATION_CRITERIA_LOCKED.json",
+  "v15_sha256": "d8b75018f74d5107193bfe357311f3054dce5967a50bf8faf81e28fd3c16066a",
+  "v16_file": "ABLATION_CRITERIA_LOCKED_v1.6.json",
+  "v16_sha256": "c1ed0aa0390ffb8ad527ee4fd0390f3577cc71f2deff1553c55b39dc0b6580da",
+  "v17_file": "ABLATION_CRITERIA_LOCKED_v1.7.json",
+  "v17_sha256": "1a626bbf2bfe01bcfe28501a095a9a12a95ec8b161be04e8bd8a9f02e20b9b2e"
+ },
+ "count_set": {
+  "status": "LOCKED_BEFORE_LABEL_READ",
+  "manifest_record": "FREEZE_MANIFEST.jsonl seq 25 (LOCKED_BEFORE_LABEL_READ)",
+  "years": [
+   2020,
+   2021,
+   2022,
+   2023,
+   2024
+  ],
+  "exclude_2019_why": "2019 需要 2018 参照，2018 不在冻结的 24 季窗口内，T_pair_yoy 不可达。",
+  "row_policy": "只数 support_mask 通过（valid_px>=16 且 sub_canopy_share>=0.50）且 Q4 配对可用的行。参照取 {Y-1}Q4（逐格回退 {Y-1}Q3），目标取 {Y}Q4，按 canopy∩valid / canopy_px >= 0.25 判定。2022 年只取决于 2021Q4 与 2022Q4，2022Q1 不参与。",
+  "counters": [
+   {
+    "id": "subblock_years",
+    "unit": "80 m 子块-年",
+    "threshold": 0.2,
+    "floor": 150
+   },
+   {
+    "id": "cell_years",
+    "unit": "640 m 格-年",
+    "threshold": 0.02,
+    "floor": 150
+   }
+  ],
+  "logical_form": "PASS = (subblock_years >= 150) AND (cell_years >= 150)",
+  "output_policy": "只输出 subblock_years / cell_years / pass_boolean，禁止分数、空间分布、逐格明细。",
+  "frozen_artifact": "features/support_mask.parquet",
+  "frozen_artifact_sha256": "dee0cbb12a5156b14cfb351b472e2d51a3ba423f9988a69acf93b9ba3c51802b",
+  "must_run_after": [
+   "v1.8 封条",
+   "v1.8 对应 Zenodo DOI 的 EXTERNAL_ANCHOR 入链"
+  ],
+  "if_fail": "按 ordering_frozen 顺延 #20（STANDBY 配置已备），只允许一次；#20 也不足则 ABORT。",
+  "gate_authority": {
+   "rule": "回退计数只依据主分析门（valid_px>=16 且 sub_canopy_share>=0.50，冠层>=50）计算。",
+   "rule_zh": "S1 / S2 敏感性门的计数不参与回退决定，也不得作为回退与否的备选路径。禁止出现『主门计数不足但敏感性门足够于是改用敏感性门』的事后选择。",
+   "sensitivity_counts_policy": "若报告敏感性门计数，只能作为诊断列，且必须同时报告主门计数与最终采用的门。"
+  },
+  "anchor_authority": {
+   "rule": "回退计数与任何 scoring 的外部时间锚点以 Zenodo DOI 为准，不再以 OSF DOI 为准。",
+   "why": "用户明确要求把外部锚点改为 Zenodo；v1.7 的 Zenodo deposition 已发布但只锚定 v1.7，必须另发 v1.8 deposition。",
+   "not_a_statistical_change": true
+  }
+ },
+ "scoring_provenance": {
+  "scored_under": "v1.8 / c55f4537c93dc8b1ffe8bbb20e0162a1874789308cc926c03fc070b4ec86b8fd",
+  "v1_9_changes_statistical_criteria": false,
+  "v1_9_reopens_27_for_base_model_arms": false,
+  "confirmatory_result": "dNBR_F3 only",
+  "base_model_arms": "NOT_IDENTIFIABLE_IN_THIS_SETTING",
+  "eta_cells": "NOT_EVALUABLE",
+  "post_diagnostic_rescore": "features/ABLATION_SCORES.json (8feb0792...), not confirmatory; pre-fix preserved at features/ABLATION_SCORES_PRE_FIX.json (e9671e02...)"
+ }
+}
