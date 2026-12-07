@@ -1,0 +1,23 @@
+{
+  "created_utc": "2026-12-07T10:21:07Z",
+  "n_groups": 780,
+  "n_images": 2184,
+  "missing_third_period": 156,
+  "missing_note": "composites end at 2024Q4; year-2024 samples have no {Y+1}Q4 = 2025Q4",
+  "package_dir": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\manual_interpretation\\blind_package_20261206",
+  "package_zip": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\manual_interpretation\\blind_package_20261206.zip",
+  "package_zip_sha256": "1553b05ef2172313ab280b3cca1ea300c998244c0a58b1bceddc0f16c809ab01",
+  "blind_index_sha256": "153b411a3631129adb7b48defbe52f3378abd4e4c4b28e3961abc4c8a2f76e1f",
+  "mapping_key_path": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\blind_key\\MAPPING_KEY.json",
+  "mapping_key_sha256": "8c22d3413f421627457f4ea5a8272681e57e27bc8e76bccce0fff5b1bb0149ab",
+  "no_sidecar_check": [
+    "BLIND_INDEX.csv",
+    "images",
+    "回收表模板.csv"
+  ],
+  "ai_interpretation_used": false,
+  "readers_manual": "READERS_MANUAL.md included in package",
+  "recycle_template_xlsx": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\manual_interpretation\\回收表_reader1_780.xlsx",
+  "recycle_template_csv_sha256": "11d5943c51c0c9db9d116133f5b6dc6bd158bba83412e5be92d652b1051164bb",
+  "package_zip_bytes": 1534850
+}

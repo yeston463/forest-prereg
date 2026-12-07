@@ -1,0 +1,21 @@
+{
+  "checked_utc": "2026-12-07T10:33:30Z",
+  "png_files_scanned": 2184,
+  "png_chunk_layouts": {
+    "(3, ('IDAT', 'IEND', 'IHDR'))": 2184
+  },
+  "png_text_or_exif_chunks": 0,
+  "png_raw_path_or_coord_strings": 0,
+  "png_suspicious_detail": [],
+  "zenodo_zip": "ablation_prereg_v1.9_zenodo.zip",
+  "zenodo_zip_sha256": "a734994d2bce326881137791714828057b2bc04400b3ae02621fc441a8a61db5",
+  "zenodo_entries": 59,
+  "zenodo_leak_pattern_names": [],
+  "zenodo_text_leak_patterns": [
+    "stratum_id"
+  ],
+  "blind_key_location": "C:\\Users\\赵航\\Desktop\\forest\\data\\reports_v2\\ablation_freeze_20261206\\blind_key\\MAPPING_KEY.json",
+  "blind_key_in_package": false,
+  "conclusion_png": "no tEXt/iTXt/zTXt/eXIf chunks and no raw path/coordinate strings in any scanned PNG",
+  "conclusion_zenodo": "v1.9 bundle contains no blind_key, no mapping, no stratum/sample_list artifacts"
+}
