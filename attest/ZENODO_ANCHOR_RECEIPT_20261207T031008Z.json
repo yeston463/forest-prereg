@@ -1,0 +1,18 @@
+{
+  "event_utc": "2026-12-07T03:10:08Z",
+  "governing_protocol_sha256": "1a626bbf2bfe01bcfe28501a095a9a12a95ec8b161be04e8bd8a9f02e20b9b2e",
+  "zenodo_doi": "10.5281/zenodo.24913390",
+  "zenodo_doi_url": "https://doi.org/10.5281/zenodo.24913390",
+  "zenodo_record_url": "https://zenodo.org/records/24913390",
+  "zenodo_record_id": 24913390,
+  "zenodo_server_created": "2026-12-07T03:10:02.485365+00:00",
+  "zenodo_publish_http_date": "Mon, 07 Dec 2026 03:10:02 GMT",
+  "public_record_http_date": "Mon, 07 Dec 2026 03:10:04 GMT",
+  "bundle_zip_sha256": "ab550661568efa15eb176457aaee97c9833777954d7ae1484b5b700d4682e107",
+  "bundle_zip_bytes": 380975,
+  "zenodo_file_checksum": "md5:d14e5425315d6195b41112e2d70b481c",
+  "downloaded_sha256_match": true,
+  "manifest_seq_at_deposit": 40,
+  "verify_exit_code": 0,
+  "verify_output": "seal OK  seq=36  1a626bbf2bfe01bcfe28501a095a9a12a95ec8b161be04e8bd8a9f02e20b9b2e  file=ABLATION_CRITERIA_LOCKED_v1.7.json\nchain OK  33 chained records, head=41\nsuperseded seals: [1, 4, 6, 7, 9, 11, 31]\nretired: [8]\npending  ['operator_S_weights', 'sample_list']\n"
+}

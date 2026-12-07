@@ -1,0 +1,24 @@
+{
+  "upload_type": "dataset",
+  "publication_date": "2026-12-07",
+  "title": "Frozen preregistration and evidence bundle: representation ablation for sub-canopy forest loss detection, protocol v1.7",
+  "creators": [
+    {
+      "name": "Zhao, Hang"
+    }
+  ],
+  "description": "Immutable evidence bundle for a frozen, pre-registered ablation experiment on sub-canopy forest loss detection in Guangxi, China. Governing protocol: ABLATION_CRITERIA_LOCKED_v1.7.json, SHA-256 1a626bbf2bfe01bcfe28501a095a9a12a95ec8b161be04e8bd8a9f02e20b9b2e. The deposited manifest snapshot ends at seq 40 and includes the v1.7 seal and GitHub push anchor. At snapshot time labels_read=NONE and scoring=NOT_PERFORMED. Bundle ZIP SHA-256: ab550661568efa15eb176457aaee97c9833777954d7ae1484b5b700d4682e107. Contains protocols, manifest, deviations, attestations, build metadata, configs, support-mask artifact, and reproducibility scripts. Contains no raw imagery, lossyear rasters, model weights, credentials, or score outputs.",
+  "access_right": "open",
+  "license": "cc-by",
+  "keywords": [
+    "preregistration",
+    "ablation",
+    "sub-canopy forest loss",
+    "Guangxi",
+    "protocol v1.7",
+    "remote sensing",
+    "evaluation protocol"
+  ],
+  "notes": "External time anchor appended to FREEZE_MANIFEST.jsonl after publication. The deposited manifest intentionally predates the Zenodo EXTERNAL_ANCHOR record so the deposited bytes stay immutable.",
+  "prereserve_doi": true
+}

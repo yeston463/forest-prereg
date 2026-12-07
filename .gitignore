@@ -1,0 +1,35 @@
+# Credentials and local secrets
+.zenodo_token
+zenodo_token*
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+.env
+.env.*
+
+# Raw data, labels, weights, and derived binary artifacts that must not enter this repo
+*.tif
+*.tiff
+*.vrt
+*.nc
+*.h5
+*.hdf5
+*.npz
+*.pkl
+*.pickle
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Local editor and OS noise
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
