@@ -1,5 +1,5 @@
 {
- "utc": "2026-12-07T02:06:39Z",
+ "utc": "2026-12-07T02:56:42Z",
  "region": "gx_reserved_27",
  "n_rasters": 73,
  "total_bytes": 1406377840,
@@ -488,6 +488,10 @@
    {
     "pid": 36480,
     "path": "nonexistent/gx_reserved_27_lossyear.tif"
+   },
+   {
+    "pid": 32604,
+    "path": "nonexistent/gx_reserved_27_lossyear.tif"
    }
   ]
  },
@@ -518,7 +522,7 @@
   },
   "deviations": {
    "path": "data\\reports_v2\\ablation_freeze_20261206\\DEVIATIONS.md",
-   "sha256": "92335cf6cb7d9def0fca8060bad7f2771c4649ef11b3c2594f53d47924a8fab2"
+   "sha256": "dbe47f53f061a7d9ae5af5ab7a846a31d6bb8ca60771de70d07a49d486711308"
   },
   "preflight": {
    "path": "data\\reports_v2\\ablation_freeze_20261206\\build\\PREFLIGHT_27.json",
