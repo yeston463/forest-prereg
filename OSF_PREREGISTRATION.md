@@ -2,6 +2,11 @@
 
 > 用途：给冻结文件加一层本机之外的时间戳。OSF 的登记时间由第三方记录，本机文件被改写也无法回溯修改 OSF 上的时间。
 > 建议选 **OSF Preregistration**（不是 Registration 的 embargo 模式），提交后把 DOI 追加进 `FREEZE_MANIFEST.jsonl`。
+>
+> **提交前还有一个必须决定的事项**（见 `DEVIATIONS.md` N1）：冻结 v1.5 把 `loss_share` 的分母写成
+> `valid_px`，而处女区 gx_virgin_22/23 的实现是 `(lossyear & canopy) / canopy_px`（冠层 `treecover2000 > 30`）。
+> 两者给出的正例集合不同，会直接改变回退计数。请先决定「保持 v1.5」还是「与处女区对齐并新建 v1.6 协议」，
+> 再提交 OSF——否则预注册会冻结一个尚未定死的标签定义。
 
 ---
 
@@ -44,11 +49,11 @@ Representation ablation for sub-canopy forest loss detection: pooling vs. repres
 | 协议 | `ABLATION_TRANSFER_20261206` / schema v1.5 |
 | 冻结文件 sha256 | `d8b75018f74d5107193bfe357311f3054dce5967a50bf8faf81e28fd3c16066a` |
 | 冻结时刻（UTC，manifest seq 11） | 2026-12-06T14:04:51Z |
-| manifest 记录数 / 链式头 | 16 条 / seq 16（每条的 `prev_sha256` 指向前一条原始行） |
-| 链头行 sha256 | `18ee81b03adbc89c5d34cec9b089b892346b433f21f6795244185e73ae5cabff` |
-| manifest 全文件 sha256（截至 seq 16） | `da4c594b7348ed6a27c5bb728de6f4eeca54c0871bbc8a78dc4a9eea6c1ec885` |
-| 外部锚点 | 私有仓库 `https://github.com/yeston463/forest-prereg`（private=true）；服务器端推送时间 2026-12-06T14:08:29Z（seq 13）、14:08:53Z（seq 14）、14:15:31Z（seq 15）、14:15:45Z（seq 16），均取自 `repos/yeston463/forest-prereg/activity`，不使用客户端提交时间 |
-| 构建状态 | 未构建：0 像元、0 合成、0 标签读取、0 拟合、0 次 S 拟合。建图前预检已完成（`attest/PREFLIGHT_27_20261206T141345Z.json`，seq 15）：Sentinel-2 STAC 路线 2019–2024 六年齐备，Earth Engine 因 Cloud 项目未注册而不可用，Dynamic World / AEF / LandTrendr 三臂尚未读取 |
+| 链式清单 | `FREEZE_MANIFEST.jsonl`，只追加、每条含 `prev_sha256`；**以随本登记上传的附件为准**，其记录数与链头行哈希请从附件末行现场复核（清单在提交后仍会继续追加，故不在此固定序号）。冻结文件 sha256 稳定，不随清单追加变化 |
+| 外部锚点 | 私有仓库 `https://github.com/yeston463/forest-prereg`（private=true）；服务器端推送时间见 manifest 的 `PUSHED` 记录（seq 13/14/16/24/28），均取自 `repos/yeston463/forest-prereg/activity`，不使用客户端提交时间 |
+| 构建状态 | **已建图封存、未读标签、未打分**：24/24 季共 73 个栅格，0 场景读取失败；`support_mask` 23,064 行 / 19,819 通过，sha256 `dee0cbb12a5156b14cfb351b472e2d51a3ba423f9988a69acf93b9ba3c51802b`；`labels_read=NONE`、`scoring=NOT_PERFORMED`。建图期发现的两个退化季度已登记：2020Q1（0/961 格通过）、2022Q1（139/961，14.5%），均不放宽云量上限 |
+| 回退计数集合（读标签前锁定，seq 25） | 只数目标年 **2020–2024**（2019 无 2018 参照、不可评分）；只数 `support_mask` 通过且 Q4 配对可用的行；子块 `loss_share ≥ 0.20`、格 `≥ 0.02`，**两者都须 ≥150** 才通过。计数只输出两个计数与 pass 布尔，不输出分数或空间明细 |
+| 逐臂读取状态 | 4 个判定臂 READY：dNBR_F3 / I0_U / I0_S / AEF（AEF 走 GCS int8 COG，**不需要 Earth Engine**）；另 pooled_I0 / pooled_AEF 同路线；TemporalMAE 旧基线 READY。Dynamic World / LandTrendr = BLOCKED（Earth Engine 项目未注册） |
 
 > 说明：manifest 为只追加结构，其**全文件**哈希会随后续记录变化，故同时给出「记录数 + 链头行哈希」作为可复核的定位；冻结文件的 sha256 不变。
 
